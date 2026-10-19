@@ -1,0 +1,15 @@
+city: Москва
+osm_area_wikidata_id: Q649
+overpass_url: https://overpass-api.de/api/interpreter
+wikidata_api_url: https://www.wikidata.org/w/api.php
+user_agent: TravelMind-Research/0.1 (https://github.com/Virchenko/TravelMind)
+output_root: data
+categories:
+  tourism: [attraction, museum, gallery, viewpoint, artwork]
+  leisure: [park, garden]
+  amenity: [arts_centre, theatre, marketplace]
+  historic: ['*']
+visit_duration_minutes: {museum: 120, art: 90, attraction: 60, viewpoint: 30, park: 90, history: 45, theatre: 150, market: 60, other: 60}
+dedup: {exact_name_radius_m: 150, fuzzy_radius_m: 40, fuzzy_name_threshold: 95}
+quality:
+  expected_bbox: [36.7, 55.1, 38.1, 56.1]

@@ -1,0 +1,82 @@
+[
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "П. П. Горбунову",
+    "right": "Л. П. Горбунову",
+    "distance_m": 0.28,
+    "similarity": 95.0,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "Малый Гротесковый мост",
+    "right": "Малый гротесковый мостик",
+    "distance_m": 6.4,
+    "similarity": 95.65,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "Вид мостика у пруда в центральном овраге",
+    "right": "Вид пруда в центральном овраге",
+    "distance_m": 26.51,
+    "similarity": 95.0,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "А. Д. Попову",
+    "right": "А. А. Попову",
+    "distance_m": 3.01,
+    "similarity": 95.0,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "Дом Культуры Железнодорожников",
+    "right": "Центральный дом Культуры Железнодорожников",
+    "distance_m": 37.67,
+    "similarity": 95.0,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "2-й Украинский фронт",
+    "right": "4-й Украинский фронт",
+    "distance_m": 17.27,
+    "similarity": 95.0,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "2-й Украинский фронт",
+    "right": "1-й Украинский фронт",
+    "distance_m": 34.5,
+    "similarity": 95.0,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "1-й Белорусский фронт",
+    "right": "2-й Белорусский фронт",
+    "distance_m": 17.94,
+    "similarity": 95.24,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "1-й Белорусский фронт",
+    "right": "3-й Белорусский фронт",
+    "distance_m": 35.18,
+    "similarity": 95.24,
+    "review_status": "requires_source_review"
+  },
+  {
+    "reason": "fuzzy_name_nearby",
+    "left": "Памяти жертв политических репрессий 1930-1942",
+    "right": "Памяти жертв политических репрессий 1943-1944",
+    "distance_m": 18.1,
+    "similarity": 95.56,
+    "review_status": "requires_source_review"
+  }
+]

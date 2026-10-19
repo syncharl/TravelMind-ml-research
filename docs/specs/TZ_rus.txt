@@ -1,0 +1,1768 @@
+# Техническое задание
+
+## TravelMind MVP — POI Data Pipeline, Recommendation Engine и интеграционный прототип
+
+**Версия:** 1.0
+**Статус:** Implementation Specification
+**Основной исполнитель:** ML Engineer
+**Дополнительные исполнители:** Backend Engineer / AI Coding Agent / Data Engineer
+**Целевая география MVP:** Москва
+**Цель документа:** позволить инженеру или автономному агенту реализовать воспроизводимый прототип без необходимости самостоятельно интерпретировать продуктовую или ML-архитектуру.
+
+---
+
+# 1. Цель проекта
+
+TravelMind — сервис персонального планирования городских путешествий.
+
+Пользователь задаёт параметры поездки:
+
+* город;
+* интересы;
+* нежелательные категории;
+* бюджет;
+* темп;
+* свободное текстовое описание предпочтений.
+
+Система должна:
+
+1. подобрать релевантные POI;
+2. ранжировать их по персональной полезности;
+3. объяснить причины рекомендации;
+4. передать utility score каждого POI модулю построения маршрута;
+5. сохранить события взаимодействия для последующего улучшения модели.
+
+MVP не является LLM-агентом, самостоятельно генерирующим туристические объекты.
+
+Основное архитектурное правило:
+
+**данные о POI поступают только из структурированных источников; ML-модель ранжирует существующие POI; оптимизатор маршрута работает детерминированно; LLM, если используется, отвечает только за интерпретацию текста и объяснения.**
+
+---
+
+# 2. Основная гипотеза MVP
+
+Необходимо проверить гипотезу:
+
+> Можно ли на основании небольшого профиля путешественника автоматически сформировать shortlist московских POI, который оказывается заметно релевантнее popularity/rule-based baseline и может использоваться для автоматической сборки маршрута.
+
+MVP считается успешным с технической точки зрения, если:
+
+* собран воспроизводимый POI dataset;
+* сформирован human-labelled benchmark;
+* реализованы baseline-модели;
+* реализован semantic/contextual ranker;
+* модель корректно работает через HTTP API;
+* результаты воспроизводимы;
+* recommendation events могут быть сохранены для будущего collaborative learning;
+* итоговый ranker показывает преимущество над простыми baseline на hold-out test set либо команда документированно принимает более простой baseline как production MVP.
+
+---
+
+# 3. Scope MVP
+
+В MVP входят:
+
+* Москва как единственный город;
+* ingestion POI из OpenStreetMap;
+* enrichment через Wikidata;
+* нормализация данных;
+* дедупликация POI;
+* генерация стабильного canonical `poi_id`;
+* quality report;
+* benchmark trip profiles;
+* human relevance labels;
+* popularity baseline;
+* rule-based baseline;
+* semantic retrieval;
+* contextual hybrid ranking;
+* offline evaluation;
+* FastAPI recommendation service;
+* контракт recommendation events;
+* интерфейс передачи utility score в route optimizer;
+* простой single-day route optimizer или его интеграционный mock.
+
+---
+
+# 4. Non-goals MVP
+
+В MVP НЕ требуется:
+
+* ALS;
+* collaborative filtering;
+* reinforcement learning;
+* fine-tuning embedding model;
+* fine-tuning LLM;
+* multi-city support;
+* production billing;
+* production authentication;
+* real-time web scraping;
+* scraping Yandex Maps;
+* scraping 2GIS;
+* собственная нейросеть для маршрутизации;
+* полноценная vector database;
+* Kafka;
+* Kubernetes;
+* микросервисная архитектура;
+* автоматическое определение факта посещения POI;
+* live traffic optimization.
+
+Если агент или инженер хочет добавить любой из перечисленных компонентов, это должно рассматриваться как отдельная задача после завершения MVP.
+
+---
+
+# 5. Архитектура MVP
+
+Целевая логическая схема:
+
+```text
+OpenStreetMap
+      │
+      ▼
+Raw POI ingestion
+      │
+      ▼
+Wikidata enrichment
+      │
+      ▼
+Normalization
+      │
+      ▼
+Deduplication
+      │
+      ▼
+Canonical POI Dataset
+      │
+      ├──────────────► Embedding preparation
+      │                        │
+      │                        ▼
+      │                Recommendation Engine
+      │                        │
+Trip Profile ──────────────────┤
+                               │
+                               ▼
+                         Ranked POIs
+                               │
+               ┌───────────────┴───────────────┐
+               ▼                               ▼
+         UI / Backend                    Route Optimizer
+               │
+               ▼
+         Interaction Events
+```
+
+Для standalone ML prototype разрешено:
+
+```text
+FastAPI
+  +
+CSV/Parquet
+  +
+.npy embeddings
+```
+
+PostgreSQL/pgvector для завершения ML-прототипа не требуется.
+
+---
+
+# 6. Рекомендуемый технологический стек
+
+Обязательный язык ML-контура:
+
+```text
+Python 3.11+
+```
+
+Рекомендуемые библиотеки:
+
+```text
+pandas
+numpy
+requests
+PyYAML
+RapidFuzz
+sentence-transformers
+scikit-learn
+FastAPI
+Pydantic
+uvicorn
+pytest
+OR-Tools
+```
+
+Версии должны быть зафиксированы через `pyproject.toml`, lock-файл либо `requirements.txt`.
+
+---
+
+# 7. Структура проекта
+
+Минимальная структура:
+
+```text
+travelmind-ml/
+│
+├── configs/
+│   ├── pois_moscow.yaml
+│   └── ranker.yaml
+│
+├── data/
+│   ├── raw/
+│   ├── external/
+│   ├── processed/
+│   ├── benchmark/
+│   └── final/
+│
+├── reports/
+│
+├── scripts/
+│   ├── build_pois.py
+│   ├── validate_pois.py
+│   ├── prepare_embeddings.py
+│   ├── experiment.py
+│   ├── tune_weights.py
+│   └── run_benchmark.py
+│
+├── src/travelmind_ml/
+│   ├── ingestion/
+│   ├── embeddings.py
+│   ├── ranker.py
+│   ├── baselines.py
+│   ├── metrics.py
+│   ├── explanations.py
+│   ├── optimizer.py
+│   ├── schemas.py
+│   └── service.py
+│
+└── tests/
+```
+
+---
+
+# 8. Источники POI
+
+## 8.1 OpenStreetMap
+
+OpenStreetMap является основным источником географических POI.
+
+На MVP извлекаются:
+
+```text
+tourism=attraction
+tourism=museum
+tourism=gallery
+tourism=viewpoint
+tourism=artwork
+
+leisure=park
+leisure=garden
+
+amenity=arts_centre
+amenity=theatre
+amenity=marketplace
+
+historic=*
+```
+
+Кафе, рестораны и бары НЕ включаются в первую версию ingestion.
+
+Они должны подключаться отдельным pipeline после анализа качества первой версии.
+
+---
+
+# 9. Wikidata enrichment
+
+Если OSM POI имеет `wikidata` ID, необходимо запросить Wikidata.
+
+Необходимо извлечь:
+
+```text
+label RU
+label EN fallback
+
+description RU
+description EN fallback
+
+P856 official website
+P18 image
+P373 Commons category
+P31 instance of
+
+ruwiki sitelink
+enwiki sitelink
+
+total sitelinks
+last revision identifier
+```
+
+Запросы должны выполняться batch-ами.
+
+Запрещено делать отдельный HTTP-запрос для каждого POI, если API поддерживает batch retrieval.
+
+---
+
+# 10. Data lineage
+
+Нельзя терять происхождение данных.
+
+Для каждого canonical POI должно быть возможно определить:
+
+* из какого OSM объекта он создан;
+* какой Wikidata ID использовался;
+* какие записи были объединены при deduplication;
+* какие признаки являются исходными;
+* какие признаки являются эвристиками.
+
+---
+
+# 11. Raw OSM data contract
+
+Минимальный `processed/osm_pois.csv`:
+
+| Поле             | Тип      | Nullable | Описание                  |
+| ---------------- | -------- | -------: | ------------------------- |
+| source_record_id | string   |       no | `osm:{type}:{id}`         |
+| source           | string   |       no | `openstreetmap`           |
+| city             | string   |       no | `Москва`                  |
+| name_osm         | string   |       no | название                  |
+| name_ru_osm      | string   |      yes | `name:ru`                 |
+| latitude         | float    |       no | WGS84                     |
+| longitude        | float    |       no | WGS84                     |
+| category_osm     | string   |       no | нормализованная категория |
+| description_osm  | string   |      yes | описание                  |
+| opening_hours    | string   |      yes | исходная строка OSM       |
+| website_osm      | string   |      yes | сайт                      |
+| wikidata_id      | string   |      yes | `Q...`                    |
+| wikipedia_osm    | string   |      yes | Wikipedia reference       |
+| wheelchair       | string   |      yes | accessibility             |
+| fee              | string   |      yes | fee/no fee                |
+| operator         | string   |      yes | оператор                  |
+| osm_version      | integer  |      yes | версия OSM                |
+| osm_timestamp    | datetime |      yes | timestamp OSM             |
+| fetched_at       | datetime |       no | время ingestion           |
+
+---
+
+# 12. Canonical category taxonomy
+
+На MVP разрешены только следующие значения:
+
+```text
+museum
+art
+attraction
+viewpoint
+park
+history
+theatre
+market
+other
+```
+
+Категории downstream-системы не должны зависеть от сырых OSM tags.
+
+---
+
+# 13. Нормализация POI
+
+Приоритет названия:
+
+```text
+name:ru from OSM
+→
+name from OSM
+→
+Wikidata RU label
+→
+Wikidata EN label
+```
+
+Приоритет description:
+
+```text
+OSM Russian/generic description
+→
+Wikidata RU description
+→
+Wikidata EN description
+```
+
+Приоритет website:
+
+```text
+OSM website
+→
+OSM contact:website
+→
+Wikidata P856
+```
+
+---
+
+# 14. Нормализация строк
+
+Для entity resolution имя должно дополнительно приводиться к `normalized_name`.
+
+Обязательные преобразования:
+
+```text
+Unicode NFKC normalization
+lowercase
+ё → е
+punctuation → whitespace
+multiple whitespace → one whitespace
+trim
+```
+
+Исходное отображаемое `name` изменять нельзя.
+
+---
+
+# 15. Deduplication
+
+Дедупликация должна быть детерминированной и аудируемой.
+
+## Rule A — одинаковый Wikidata ID
+
+Если две записи имеют одинаковый непустой `wikidata_id`, они считаются одним POI.
+
+## Rule B — exact name + distance
+
+Если:
+
+```text
+normalized_name A == normalized_name B
+```
+
+и расстояние:
+
+```text
+<= 150 m
+```
+
+записи считаются duplicate candidate и объединяются.
+
+## Rule C — fuzzy name + close distance
+
+Если:
+
+```text
+distance <= 40 m
+```
+
+и:
+
+```text
+RapidFuzz WRatio >= 95
+```
+
+записи объединяются.
+
+Все операции merge должны быть записаны в:
+
+```text
+reports/dedup_audit.csv
+```
+
+Минимальная схема:
+
+```text
+reason
+left_source_record_id
+right_source_record_id
+distance_m
+name_similarity
+```
+
+---
+
+# 16. Canonical POI ID
+
+Нельзя использовать OSM ID как основной идентификатор продукта.
+
+Формат:
+
+```text
+poi_<stable_hash>
+```
+
+ID должен:
+
+* быть стабильным между повторными запусками на одинаковых исходных данных;
+* не зависеть от номера строки;
+* не зависеть от сортировки DataFrame;
+* не содержать персональных данных.
+
+Рекомендуемая реализация:
+
+```text
+UUID5(namespace, stable_source_identifier)
+```
+
+---
+
+# 17. Final `pois.csv` contract
+
+Файл:
+
+```text
+data/final/pois.csv
+```
+
+Обязательная схема:
+
+| Поле                  | Тип              | Nullable | Ограничение        |
+| --------------------- | ---------------- | -------: | ------------------ |
+| poi_id                | string           |       no | unique             |
+| source_record_ids     | JSON string      |       no | source IDs         |
+| source_count          | integer          |       no | >=1                |
+| city                  | string           |       no | `Москва`           |
+| name                  | string           |       no | non-empty          |
+| description           | string           |      yes |                    |
+| category              | enum             |       no | canonical taxonomy |
+| tags                  | JSON/string list |      yes |                    |
+| latitude              | float            |       no | -90…90             |
+| longitude             | float            |       no | -180…180           |
+| opening_hours         | string           |      yes |                    |
+| website               | string           |      yes |                    |
+| wheelchair            | string           |      yes |                    |
+| fee                   | string           |      yes |                    |
+| wikidata_id           | string           |      yes |                    |
+| wikipedia_ru_title    | string           |      yes |                    |
+| wikidata_image        | string           |      yes |                    |
+| price_level           | integer          |      yes | 0–4                |
+| rating                | float            |      yes | 0–5                |
+| freshness_score       | float            |      yes | 0–1                |
+| visit_duration_min    | integer          |       no | >0                 |
+| visit_duration_source | string           |       no | lineage            |
+| popularity_proxy      | float            |       no | 0–1                |
+| popularity_source     | string           |       no |                    |
+| completeness_score    | float            |       no | 0–1                |
+
+---
+
+# 18. Правила неизвестных данных
+
+Запрещено искусственно генерировать factual значения.
+
+Если rating неизвестен:
+
+```text
+rating = null
+```
+
+Если цена неизвестна:
+
+```text
+price_level = null
+```
+
+Если freshness неизвестен:
+
+```text
+freshness_score = null
+```
+
+Не разрешается подменять rating popularity score.
+
+---
+
+# 19. `visit_duration_min`
+
+До появления behavioral data используется эвристика:
+
+```text
+museum       120
+art           90
+attraction    60
+viewpoint     30
+park          90
+history       45
+theatre      150
+market        60
+other         60
+```
+
+Для всех таких записей:
+
+```text
+visit_duration_source = category_heuristic_v1
+```
+
+---
+
+# 20. Popularity proxy
+
+Допускается вычисление:
+
+```text
+raw = log1p(wikidata_sitelinks)
+```
+
+с последующей нормализацией в диапазон:
+
+```text
+0…1
+```
+
+Название поля обязательно:
+
+```text
+popularity_proxy
+```
+
+Запрещено называть этот признак `rating`.
+
+---
+
+# 21. POI Quality Gates
+
+Pipeline должен завершаться с ошибкой, если нарушается любой hard gate.
+
+Hard gates:
+
+```text
+duplicate poi_id = 0
+
+missing name = 0%
+
+missing coordinates <= 1%
+
+invalid latitude/longitude = 0
+
+missing canonical category <= 2%
+```
+
+Дополнительные warning/target метрики:
+
+```text
+description missing <= 60%
+
+POI outside expected Moscow bbox <= 1%
+
+Wikidata coverage should be reported
+
+opening_hours coverage should be reported
+
+website coverage should be reported
+```
+
+Минимальный размер final dataset для завершения MVP ingestion:
+
+```text
+>= 500 canonical POI
+```
+
+Желательная цель:
+
+```text
+1000–2000 POI
+```
+
+Должно присутствовать не менее:
+
+```text
+6 canonical categories
+```
+
+---
+
+# 22. Quality Report
+
+Pipeline должен создавать:
+
+```text
+reports/quality_report.json
+reports/quality_report.md
+```
+
+Отчет должен содержать:
+
+```text
+rows before dedup
+rows after dedup
+removed duplicates
+
+missing values by field
+missing percentage by field
+
+category distribution
+
+invalid coordinates
+
+outside-bbox count
+
+Wikidata coverage
+description coverage
+opening_hours coverage
+website coverage
+
+duplicate poi_id
+
+hard gate status
+
+overall status PASS/FAIL
+```
+
+---
+
+# 23. Offline mode
+
+После первого network ingestion должна существовать команда:
+
+```bash
+python scripts/build_pois.py \
+  --config configs/pois_moscow.yaml \
+  --offline
+```
+
+В offline mode запрещены любые HTTP-запросы.
+
+Pipeline должен полностью пересобирать:
+
+```text
+normalization
+deduplication
+canonical IDs
+quality report
+final pois.csv
+```
+
+на основе локального raw cache.
+
+---
+
+# 24. Benchmark dataset
+
+Для offline ML evaluation необходимо сформировать минимум:
+
+```text
+40 trip profiles
+```
+
+Каждый профиль должен быть размечен минимум против:
+
+```text
+25 candidate POI
+```
+
+Минимум:
+
+```text
+1000 profile–POI relevance judgments
+```
+
+Не менее 20% профилей желательно разметить двумя независимыми людьми.
+
+---
+
+# 25. Trip Profile contract
+
+Файл:
+
+```text
+data/benchmark/profiles.csv
+```
+
+Схема:
+
+| Поле         | Тип         | Обязательно |
+| ------------ | ----------- | ----------: |
+| query_id     | string      |         yes |
+| city         | string      |         yes |
+| interests    | list        |         yes |
+| avoid_tags   | list        |          no |
+| budget_level | integer 0–4 |          no |
+| pace         | enum        |         yes |
+| free_text    | string      |          no |
+
+`pace`:
+
+```text
+relaxed
+balanced
+active
+```
+
+Пример:
+
+```json
+{
+  "query_id": "q001",
+  "city": "Москва",
+  "interests": [
+    "современное искусство",
+    "архитектура",
+    "кофе"
+  ],
+  "avoid_tags": [
+    "ночная жизнь"
+  ],
+  "budget_level": 2,
+  "pace": "relaxed",
+  "free_text": "Хочу необычные места и не люблю большие толпы"
+}
+```
+
+---
+
+# 26. Human relevance contract
+
+Файл:
+
+```text
+data/benchmark/judgements.csv
+```
+
+Схема:
+
+```text
+query_id
+poi_id
+relevance
+annotator_id
+```
+
+Шкала:
+
+```text
+0 — completely irrelevant
+1 — weak match / probably would not visit
+2 — relevant / plausible choice
+3 — strong match / would actively want to visit
+```
+
+Для Precision метрики:
+
+```text
+relevance >= 2
+```
+
+считается relevant.
+
+---
+
+# 27. Train/dev/test policy
+
+Для текущего ranker train set не требуется.
+
+Human benchmark разделяется по `query_id`, а не по отдельным строкам:
+
+```text
+70% dev
+30% test
+```
+
+Запрещено иметь один и тот же `query_id` в dev и test.
+
+Dev используется для:
+
+```text
+feature experiments
+weight selection
+model comparison
+debugging
+```
+
+Test используется только для финального замера.
+
+После просмотра test metrics запрещено менять веса и повторно объявлять этот же test независимым.
+
+---
+
+# 28. Baseline experiments
+
+Обязательны четыре эксперимента:
+
+```text
+E0 — Popularity baseline
+
+E1 — Rules/tags baseline
+
+E2 — Semantic embedding model
+
+E3 — Semantic + contextual hybrid
+```
+
+Нельзя показывать только результат финальной модели без baseline.
+
+---
+
+# 29. Embedding model
+
+Первичная модель:
+
+```text
+intfloat/multilingual-e5-small
+```
+
+Для query обязательно использовать:
+
+```text
+query: <trip profile text>
+```
+
+Для POI:
+
+```text
+passage: <poi text>
+```
+
+POI embeddings должны рассчитываться offline.
+
+Запрещено пересчитывать embeddings всего POI-каталога при каждом recommendation request.
+
+---
+
+# 30. POI text representation
+
+Минимальная текстовая репрезентация:
+
+```text
+{name}.
+{description}.
+Категория: {category}.
+Теги: {tags}.
+```
+
+Нельзя включать в embedding неизвестные или выдуманные факты.
+
+---
+
+# 31. Trip Profile text representation
+
+Минимальный template:
+
+```text
+Город: {city}.
+Интересы: {interests}.
+Избегать: {avoid_tags}.
+Темп: {pace}.
+Бюджет: {budget_level}.
+Дополнительные пожелания: {free_text}.
+```
+
+Template должен быть versioned.
+
+---
+
+# 32. Hard filters
+
+Hard filters выполняются до ranking.
+
+Минимум:
+
+```text
+POI city == trip city
+
+coordinates must exist
+
+explicit avoided category/tag → POI excluded
+```
+
+Hard constraint запрещено реализовывать только через уменьшение ML score.
+
+---
+
+# 33. Semantic score
+
+Используется cosine similarity.
+
+После нормализованных embeddings:
+
+```text
+semantic_raw = dot(query_embedding, poi_embedding)
+```
+
+Для объединения с contextual features score должен быть приведён к диапазону `0…1`.
+
+Допустимый вариант:
+
+```text
+semantic = clip((semantic_raw + 1) / 2, 0, 1)
+```
+
+---
+
+# 34. Context features
+
+Минимальные признаки:
+
+```text
+semantic_similarity
+category_match
+budget_fit
+popularity_proxy
+freshness
+```
+
+Если `price_level` неизвестен:
+
+```text
+budget_fit = 0.5
+```
+
+Если `freshness_score` неизвестен:
+
+```text
+freshness = 0.5
+```
+
+Unknown не должен автоматически означать worst possible value.
+
+---
+
+# 35. Initial hybrid formula
+
+Начальная формула:
+
+```text
+score =
+    0.55 * semantic
+  + 0.20 * category_match
+  + 0.10 * budget_fit
+  + 0.08 * popularity_proxy
+  + 0.07 * freshness
+```
+
+Все features должны быть в диапазоне:
+
+```text
+0…1
+```
+
+Веса должны храниться в config-файле.
+
+Запрещено hardcode weights внутри бизнес-логики.
+
+---
+
+# 36. Weight tuning
+
+Weight tuning выполняется только на dev dataset.
+
+Objective:
+
+```text
+maximize mean NDCG@10
+```
+
+После выбора весов они фиксируются перед test evaluation.
+
+---
+
+# 37. Offline ML metrics
+
+Обязательные метрики:
+
+```text
+Precision@5
+NDCG@10
+```
+
+Дополнительно желательно:
+
+```text
+Recall@10
+MRR
+catalog coverage
+```
+
+Target проекта:
+
+```text
+Precision@5 >= 0.85
+NDCG@10 >= 0.75
+```
+
+Эти значения являются target, а не безусловным blocker для MVP.
+
+Главный acceptance criterion модели:
+
+```text
+E3 NDCG@10 > E0 NDCG@10
+```
+
+и:
+
+```text
+E3 NDCG@10 >= E1 NDCG@10
+```
+
+Если E3 не превосходит E1 статистически/практически значимо, MVP должен использовать более простой E1/E2 вариант, а не сохранять E3 ради сложности.
+
+Желательное практическое преимущество:
+
+```text
+E3 NDCG@10 >= E1 + 0.03 absolute
+```
+
+---
+
+# 38. Experiment report
+
+Каждый benchmark run должен сохранять:
+
+```text
+experiment_id
+timestamp
+
+dataset_version
+profile_dataset_version
+
+embedding_model
+ranker_version
+feature_version
+weights_version
+
+Precision@5
+NDCG@10
+
+latency p50
+latency p95
+```
+
+Финальный отчет должен сравнивать E0–E3 в одной таблице.
+
+---
+
+# 39. Recommendation API
+
+Сервис:
+
+```text
+FastAPI
+```
+
+Endpoint:
+
+```http
+GET /health
+```
+
+Ответ:
+
+```json
+{
+  "status": "ok",
+  "model_loaded": true,
+  "poi_count": 1250,
+  "model_version": "content-context-v1"
+}
+```
+
+---
+
+# 40. `POST /v1/recommend`
+
+Request:
+
+```json
+{
+  "profile": {
+    "city": "Москва",
+    "interests": [
+      "современное искусство",
+      "архитектура"
+    ],
+    "avoid_tags": [
+      "ночная жизнь"
+    ],
+    "budget_level": 2,
+    "pace": "relaxed",
+    "free_text": "Хочу необычные места без большого количества туристов"
+  },
+  "top_k": 10
+}
+```
+
+Validation:
+
+```text
+top_k >= 1
+top_k <= 50
+city required
+interests required and non-empty
+```
+
+---
+
+# 41. Recommendation response
+
+```json
+{
+  "recommendation_run_id": "rec_...",
+  "model_version": "content-context-v1",
+  "items": [
+    {
+      "poi_id": "poi_...",
+      "name": "Example POI",
+      "score": 0.8421,
+      "rank": 1,
+      "breakdown": {
+        "semantic": 0.91,
+        "category": 0.80,
+        "budget": 1.00,
+        "popularity": 0.60,
+        "freshness": 0.50
+      },
+      "reasons": [
+        "matches interest: contemporary art",
+        "fits selected budget"
+      ]
+    }
+  ]
+}
+```
+
+`score` и все breakdown fields должны быть numeric.
+
+Нельзя возвращать explanation, которая содержит факт, отсутствующий в POI data или calculated features.
+
+---
+
+# 42. Explainability
+
+На MVP объяснение должно быть детерминированным.
+
+Пример:
+
+```text
+Совпадает с вашим интересом «современное искусство».
+Подходит по выбранному уровню бюджета.
+```
+
+LLM explanation допускается как дополнительный слой, но не является обязательным.
+
+Если LLM используется, он получает только trusted POI evidence и не имеет права менять rank.
+
+---
+
+# 43. Performance requirements
+
+Для warm API requests на стандартном CPU:
+
+Target:
+
+```text
+p50 <= 200 ms
+p95 <= 500 ms
+```
+
+Для каталога до 5000 POI.
+
+Model initialization и загрузка embeddings не включаются в request latency.
+
+Embeddings каталога должны загружаться один раз при старте процесса.
+
+---
+
+# 44. Recommendation event contract
+
+Backend/UI должен уметь сохранять:
+
+```text
+recommendation_impression
+recommendation_open
+add_to_route
+exclude_recommendation
+replace_item
+visit_confirmed
+```
+
+Минимальная схема события:
+
+```json
+{
+  "event_id": "evt_...",
+  "event_type": "add_to_route",
+  "timestamp": "ISO-8601",
+  "anonymous_user_id": "usr_...",
+  "trip_id": "trip_...",
+  "recommendation_run_id": "rec_...",
+  "poi_id": "poi_...",
+  "rank": 3,
+  "model_version": "content-context-v1"
+}
+```
+
+`anonymous_user_id` должен быть псевдонимизирован.
+
+---
+
+# 45. Online product metrics
+
+После интеграции должны рассчитываться минимум:
+
+**Accepted Recommendation Rate**
+
+```text
+unique add_to_route
+/
+unique recommendation impressions
+```
+
+**Replacement Rate**
+
+```text
+replaced itinerary items
+/
+generated itinerary items
+```
+
+Дополнительные:
+
+```text
+recommendation open rate
+catalog coverage
+repeat recommendation rate
+```
+
+---
+
+# 46. Route optimizer boundary
+
+Recommendation engine НЕ определяет окончательный маршрут.
+
+Он возвращает:
+
+```text
+poi_id
+utility score
+visit duration
+optional metadata
+```
+
+Optimizer получает:
+
+```text
+candidate POIs
+utility scores
+travel-time matrix
+day start/end
+opening hours
+visit duration
+mandatory POIs
+```
+
+Optimizer должен максимизировать пользовательскую utility с учетом constraints.
+
+---
+
+# 47. Route optimizer prototype contract
+
+Request:
+
+```json
+{
+  "day_start_min": 600,
+  "day_end_min": 1260,
+  "pois": [
+    {
+      "poi_id": "poi_1",
+      "utility": 0.91,
+      "visit_duration_min": 90
+    }
+  ],
+  "travel_time_matrix_min": [
+    [0, 15],
+    [15, 0]
+  ]
+}
+```
+
+Response:
+
+```json
+{
+  "selected_pois": [
+    "poi_1"
+  ],
+  "total_utility": 0.91,
+  "total_travel_time_min": 0
+}
+```
+
+На MVP разрешено использовать OR-Tools.
+
+---
+
+# 48. Versioning
+
+Каждый recommendation run должен быть воспроизводим.
+
+Необходимо хранить:
+
+```text
+dataset_version
+embedding_model_version
+profile_template_version
+feature_version
+weights_version
+ranker_version
+```
+
+Пример:
+
+```text
+dataset:
+moscow-poi-2026-09-16
+
+embedding:
+multilingual-e5-small
+
+profile-template:
+v1
+
+features:
+v1
+
+weights:
+v3
+
+ranker:
+content-context-v1.2
+```
+
+---
+
+# 49. Logging
+
+Сервис должен логировать:
+
+```text
+request_id
+recommendation_run_id
+model_version
+candidate_count
+returned_count
+latency_ms
+errors
+```
+
+В production-style logging запрещено без необходимости сохранять полный пользовательский `free_text`.
+
+---
+
+# 50. Testing
+
+Минимально обязательны unit tests для:
+
+```text
+OSM parser
+coordinate extraction
+category mapping
+name normalization
+Wikidata parsing
+dedup same-Wikidata
+dedup exact-name
+dedup fuzzy-name
+stable poi_id
+quality gates
+Precision@K
+NDCG@K
+hard filters
+ranker scoring
+API validation
+```
+
+Также требуется минимум один end-to-end test:
+
+```text
+synthetic OSM
+→
+enrichment mock
+→
+normalization
+→
+dedup
+→
+final pois.csv
+→
+embedding/ranking
+→
+API response
+```
+
+---
+
+# 51. Reproducibility
+
+Команда:
+
+```bash
+pytest -q
+```
+
+должна завершаться успешно.
+
+Должна существовать документированная последовательность:
+
+```bash
+python scripts/build_pois.py ...
+
+python scripts/prepare_embeddings.py ...
+
+python scripts/experiment.py ...
+
+uvicorn travelmind_ml.service:app ...
+```
+
+Новый инженер должен иметь возможность выполнить эти команды без изменения исходного кода.
+
+---
+
+# 52. Лицензии и источники
+
+OpenStreetMap attribution обязателен.
+
+В репозитории должен существовать файл:
+
+```text
+DATA_SOURCES.md
+```
+
+с указанием:
+
+```text
+source
+license
+access date
+used fields
+attribution requirement
+```
+
+Wikidata должен быть указан отдельно.
+
+Запрещается включать в dataset данные, полученные scraping-ом Yandex Maps или 2GIS без отдельного юридического решения команды.
+
+---
+
+# 53. Privacy
+
+Human benchmark не должен содержать реальные имена пользователей.
+
+Разрешены:
+
+```text
+synthetic profiles
+anonymous profiles
+consented research profiles
+```
+
+Запрещено хранить:
+
+```text
+email
+phone
+real full name
+exact home address
+```
+
+если эти данные не нужны для benchmark.
+
+---
+
+# 54. Definition of Done — POI Pipeline
+
+POI pipeline готов, когда:
+
+```text
+>= 500 canonical Moscow POIs
+
+hard quality gates PASS
+
+duplicate poi_id = 0
+
+dedup audit generated
+
+quality report generated
+
+offline rebuild works without HTTP
+
+stable IDs verified
+
+tests pass
+```
+
+---
+
+# 55. Definition of Done — ML Benchmark
+
+Benchmark готов, когда:
+
+```text
+>= 40 profiles
+
+>= 1000 judgments
+
+dev/test split fixed
+
+E0–E3 evaluated
+
+Precision@5 calculated
+
+NDCG@10 calculated
+
+experiment config/version saved
+```
+
+---
+
+# 56. Definition of Done — Recommendation API
+
+API готов, когда:
+
+```text
+/health works
+
+/v1/recommend works
+
+hard filters applied
+
+breakdown returned
+
+model_version returned
+
+same input + same version produces deterministic ranking
+
+warm p95 <= 500 ms for target dataset
+
+API tests pass
+```
+
+---
+
+# 57. Definition of Done — Prototype
+
+Полный MVP prototype считается готовым, если:
+
+```text
+1. POI dataset собирается одной командой.
+
+2. Dataset проходит quality gates.
+
+3. Embeddings генерируются отдельной командой.
+
+4. Benchmark E0–E3 воспроизводим.
+
+5. Финальная модель зафиксирована.
+
+6. HTTP API возвращает ranked POIs.
+
+7. Recommendation score можно передать optimizer.
+
+8. Event contract определен.
+
+9. Unit + E2E tests проходят.
+
+10. README содержит полный сценарий запуска с нуля.
+```
+
+---
+
+# 58. Порядок реализации
+
+Работы выполнять строго в следующем порядке:
+
+```text
+M1
+POI ingestion
+
+M2
+Normalization + dedup + quality report
+
+M3
+Manual POI inspection
+
+M4
+Benchmark profiles + labels
+
+M5
+Popularity/rule baselines
+
+M6
+Embedding baseline
+
+M7
+Hybrid contextual ranker
+
+M8
+Weight tuning on dev
+
+M9
+Final test evaluation
+
+M10
+Recommendation API
+
+M11
+Event contract integration
+
+M12
+Route optimizer integration
+
+M13
+Final experiment report
+```
+
+Не начинать M6–M9 до прохождения data-quality M1–M3.
+
+---
+
+# 59. Требуемые итоговые артефакты
+
+Исполнитель должен передать:
+
+```text
+data/final/pois.csv
+
+reports/quality_report.md
+reports/quality_report.json
+reports/dedup_audit.csv
+
+data/benchmark/profiles.csv
+data/benchmark/judgements.csv
+dev/test split
+
+precomputed POI embeddings
+
+experiment comparison E0–E3
+
+final ranker config
+
+FastAPI service
+
+event schema
+
+tests
+
+README.md
+
+DATA_SOURCES.md
+```
+
+---
+
+# 60. Основной принцип принятия решений
+
+Если сложное решение не демонстрирует измеримое преимущество над более простым решением, для MVP используется более простое решение.
+
+Приоритет:
+
+```text
+correctness
+→
+reproducibility
+→
+data quality
+→
+measurable ranking quality
+→
+latency
+→
+architectural simplicity
+→
+model sophistication
+```
+
+Сложность модели сама по себе не является целью проекта.

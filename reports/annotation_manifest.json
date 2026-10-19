@@ -1,0 +1,7 @@
+{
+  "unique_pairs": 1441,
+  "tasks": 1730,
+  "double_label_pairs": 289,
+  "dataset_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+  "status": "awaiting_human_labels"
+}

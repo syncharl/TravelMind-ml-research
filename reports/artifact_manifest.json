@@ -1,0 +1,47 @@
+{
+  "release_tag": "prototype-data-2026-09-17",
+  "artifacts": [
+    {
+      "filename": "travelmind-data-2026-09-17.tar.gz",
+      "sha256": "437aa8f39765ad71c1a4e0ad36ff667b0adcdc4daaef946fbbe723c5ad3da3fd",
+      "size_bytes": 12791860
+    },
+    {
+      "filename": "travelmind-annotation-2026-09-17.tar.gz",
+      "sha256": "9a2442db80bd28dbb69c969c87351e3a11c962a1b45c91ab1b650c4d43982532",
+      "size_bytes": 122435
+    }
+  ],
+  "dataset": {
+    "dataset_version": "moscow-ddb4a0bf5948f907",
+    "sha256": "ddb4a0bf5948f9074f2e66ad5a3d771850823d64a16ada0af74fa0b5559bcf46",
+    "raw_sha256": {
+      "osm": "143e074b5f8724f30ae0b20ef4c35559d6f658f212d5dcbd7737e0fc03e12d0e",
+      "wikidata": "5f513e7850a1a46919b188152d3b498ff2b32a199121c869300b9db0d5aac8c9"
+    },
+    "poi_count": 5689,
+    "config": {
+      "city": "Москва",
+      "dedup": {
+        "exact_name_radius_m": 150.0,
+        "fuzzy_radius_m": 40.0,
+        "fuzzy_name_threshold": 95.0
+      }
+    },
+    "source_fetched_at": {
+      "osm": "2026-09-17T14:29:58.956608+00:00",
+      "wikidata": "2026-09-17T14:29:59.161481+00:00"
+    }
+  },
+  "embedding": {
+    "dataset_sha256": "ddb4a0bf5948f9074f2e66ad5a3d771850823d64a16ada0af74fa0b5559bcf46",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_model_version": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "count": 5689,
+    "embeddings_sha256": "12f5b1aa58cecc7af3d4332a62b18a7e3bdc9730c9c43a97a5acdce1554f31a8",
+    "poi_ids_sha256": "2f75ddb7899a93d08830d2dd843b96b43c3e7d561cae560297a218e1c29402a7",
+    "profile_template_version": "v1",
+    "poi_template_version": "v1"
+  }
+}

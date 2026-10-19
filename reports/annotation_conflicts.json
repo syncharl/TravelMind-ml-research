@@ -1,0 +1,992 @@
+[
+  {
+    "query_id": "q005",
+    "poi_id": "poi_46028641d21554c9",
+    "votes": [
+      {
+        "query_id": "q005",
+        "poi_id": "poi_46028641d21554c9",
+        "relevance": "3",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q005",
+        "poi_id": "poi_46028641d21554c9",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q016",
+    "poi_id": "poi_ca441893014b5e14",
+    "votes": [
+      {
+        "query_id": "q016",
+        "poi_id": "poi_ca441893014b5e14",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q016",
+        "poi_id": "poi_ca441893014b5e14",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q002",
+    "poi_id": "poi_d53d379a09575dc4",
+    "votes": [
+      {
+        "query_id": "q002",
+        "poi_id": "poi_d53d379a09575dc4",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q002",
+        "poi_id": "poi_d53d379a09575dc4",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q006",
+    "poi_id": "poi_4ae74a9511d85b83",
+    "votes": [
+      {
+        "query_id": "q006",
+        "poi_id": "poi_4ae74a9511d85b83",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q006",
+        "poi_id": "poi_4ae74a9511d85b83",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q031",
+    "poi_id": "poi_48d904ecd8675b01",
+    "votes": [
+      {
+        "query_id": "q031",
+        "poi_id": "poi_48d904ecd8675b01",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q031",
+        "poi_id": "poi_48d904ecd8675b01",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q006",
+    "poi_id": "poi_9429920146b85742",
+    "votes": [
+      {
+        "query_id": "q006",
+        "poi_id": "poi_9429920146b85742",
+        "relevance": "3",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q006",
+        "poi_id": "poi_9429920146b85742",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q003",
+    "poi_id": "poi_ca441893014b5e14",
+    "votes": [
+      {
+        "query_id": "q003",
+        "poi_id": "poi_ca441893014b5e14",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q003",
+        "poi_id": "poi_ca441893014b5e14",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q020",
+    "poi_id": "poi_f4854e84a1c959b2",
+    "votes": [
+      {
+        "query_id": "q020",
+        "poi_id": "poi_f4854e84a1c959b2",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q020",
+        "poi_id": "poi_f4854e84a1c959b2",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q015",
+    "poi_id": "poi_fc29a746e9d85c73",
+    "votes": [
+      {
+        "query_id": "q015",
+        "poi_id": "poi_fc29a746e9d85c73",
+        "relevance": "0",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q015",
+        "poi_id": "poi_fc29a746e9d85c73",
+        "relevance": "1",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q036",
+    "poi_id": "poi_aa64224852005c5e",
+    "votes": [
+      {
+        "query_id": "q036",
+        "poi_id": "poi_aa64224852005c5e",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q036",
+        "poi_id": "poi_aa64224852005c5e",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q018",
+    "poi_id": "poi_4fdf84acff405c45",
+    "votes": [
+      {
+        "query_id": "q018",
+        "poi_id": "poi_4fdf84acff405c45",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q018",
+        "poi_id": "poi_4fdf84acff405c45",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q016",
+    "poi_id": "poi_815ebdc50dfd538d",
+    "votes": [
+      {
+        "query_id": "q016",
+        "poi_id": "poi_815ebdc50dfd538d",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q016",
+        "poi_id": "poi_815ebdc50dfd538d",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q017",
+    "poi_id": "poi_ca441893014b5e14",
+    "votes": [
+      {
+        "query_id": "q017",
+        "poi_id": "poi_ca441893014b5e14",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q017",
+        "poi_id": "poi_ca441893014b5e14",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q009",
+    "poi_id": "poi_b9c03c0c065f544b",
+    "votes": [
+      {
+        "query_id": "q009",
+        "poi_id": "poi_b9c03c0c065f544b",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q009",
+        "poi_id": "poi_b9c03c0c065f544b",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q007",
+    "poi_id": "poi_5ed4facaae3251d5",
+    "votes": [
+      {
+        "query_id": "q007",
+        "poi_id": "poi_5ed4facaae3251d5",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q007",
+        "poi_id": "poi_5ed4facaae3251d5",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q017",
+    "poi_id": "poi_49f17a0551d75f9c",
+    "votes": [
+      {
+        "query_id": "q017",
+        "poi_id": "poi_49f17a0551d75f9c",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q017",
+        "poi_id": "poi_49f17a0551d75f9c",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q032",
+    "poi_id": "poi_815ebdc50dfd538d",
+    "votes": [
+      {
+        "query_id": "q032",
+        "poi_id": "poi_815ebdc50dfd538d",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q032",
+        "poi_id": "poi_815ebdc50dfd538d",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q037",
+    "poi_id": "poi_7bf9e1922a1d5a76",
+    "votes": [
+      {
+        "query_id": "q037",
+        "poi_id": "poi_7bf9e1922a1d5a76",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q037",
+        "poi_id": "poi_7bf9e1922a1d5a76",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q016",
+    "poi_id": "poi_dde9b64549765921",
+    "votes": [
+      {
+        "query_id": "q016",
+        "poi_id": "poi_dde9b64549765921",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q016",
+        "poi_id": "poi_dde9b64549765921",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q003",
+    "poi_id": "poi_7a63efb7418f5bfc",
+    "votes": [
+      {
+        "query_id": "q003",
+        "poi_id": "poi_7a63efb7418f5bfc",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q003",
+        "poi_id": "poi_7a63efb7418f5bfc",
+        "relevance": "1",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q039",
+    "poi_id": "poi_fdd25544c7225811",
+    "votes": [
+      {
+        "query_id": "q039",
+        "poi_id": "poi_fdd25544c7225811",
+        "relevance": "0",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q039",
+        "poi_id": "poi_fdd25544c7225811",
+        "relevance": "1",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q023",
+    "poi_id": "poi_2e750e7e52a953fe",
+    "votes": [
+      {
+        "query_id": "q023",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q023",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q005",
+    "poi_id": "poi_2e750e7e52a953fe",
+    "votes": [
+      {
+        "query_id": "q005",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q005",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q026",
+    "poi_id": "poi_2868d056bf0a5678",
+    "votes": [
+      {
+        "query_id": "q026",
+        "poi_id": "poi_2868d056bf0a5678",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q026",
+        "poi_id": "poi_2868d056bf0a5678",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q023",
+    "poi_id": "poi_7860a86d936059f1",
+    "votes": [
+      {
+        "query_id": "q023",
+        "poi_id": "poi_7860a86d936059f1",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q023",
+        "poi_id": "poi_7860a86d936059f1",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q020",
+    "poi_id": "poi_87797c13eec15d33",
+    "votes": [
+      {
+        "query_id": "q020",
+        "poi_id": "poi_87797c13eec15d33",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q020",
+        "poi_id": "poi_87797c13eec15d33",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q004",
+    "poi_id": "poi_066d51904946531c",
+    "votes": [
+      {
+        "query_id": "q004",
+        "poi_id": "poi_066d51904946531c",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q004",
+        "poi_id": "poi_066d51904946531c",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q004",
+    "poi_id": "poi_5c75179757375d9a",
+    "votes": [
+      {
+        "query_id": "q004",
+        "poi_id": "poi_5c75179757375d9a",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q004",
+        "poi_id": "poi_5c75179757375d9a",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q010",
+    "poi_id": "poi_7409896a54185d5f",
+    "votes": [
+      {
+        "query_id": "q010",
+        "poi_id": "poi_7409896a54185d5f",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q010",
+        "poi_id": "poi_7409896a54185d5f",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q027",
+    "poi_id": "poi_5ed4facaae3251d5",
+    "votes": [
+      {
+        "query_id": "q027",
+        "poi_id": "poi_5ed4facaae3251d5",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q027",
+        "poi_id": "poi_5ed4facaae3251d5",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q013",
+    "poi_id": "poi_5c55613d482a581c",
+    "votes": [
+      {
+        "query_id": "q013",
+        "poi_id": "poi_5c55613d482a581c",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q013",
+        "poi_id": "poi_5c55613d482a581c",
+        "relevance": "1",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q027",
+    "poi_id": "poi_d72df12272325fe8",
+    "votes": [
+      {
+        "query_id": "q027",
+        "poi_id": "poi_d72df12272325fe8",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q027",
+        "poi_id": "poi_d72df12272325fe8",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q039",
+    "poi_id": "poi_5c55613d482a581c",
+    "votes": [
+      {
+        "query_id": "q039",
+        "poi_id": "poi_5c55613d482a581c",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q039",
+        "poi_id": "poi_5c55613d482a581c",
+        "relevance": "1",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q017",
+    "poi_id": "poi_dde9b64549765921",
+    "votes": [
+      {
+        "query_id": "q017",
+        "poi_id": "poi_dde9b64549765921",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q017",
+        "poi_id": "poi_dde9b64549765921",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q006",
+    "poi_id": "poi_6ab4e5dbf4b1587e",
+    "votes": [
+      {
+        "query_id": "q006",
+        "poi_id": "poi_6ab4e5dbf4b1587e",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q006",
+        "poi_id": "poi_6ab4e5dbf4b1587e",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q037",
+    "poi_id": "poi_b2702fa90b2b5962",
+    "votes": [
+      {
+        "query_id": "q037",
+        "poi_id": "poi_b2702fa90b2b5962",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q037",
+        "poi_id": "poi_b2702fa90b2b5962",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q036",
+    "poi_id": "poi_7bbf11bc8ca55484",
+    "votes": [
+      {
+        "query_id": "q036",
+        "poi_id": "poi_7bbf11bc8ca55484",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q036",
+        "poi_id": "poi_7bbf11bc8ca55484",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q005",
+    "poi_id": "poi_1849c11b4b0357e6",
+    "votes": [
+      {
+        "query_id": "q005",
+        "poi_id": "poi_1849c11b4b0357e6",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q005",
+        "poi_id": "poi_1849c11b4b0357e6",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q022",
+    "poi_id": "poi_48d904ecd8675b01",
+    "votes": [
+      {
+        "query_id": "q022",
+        "poi_id": "poi_48d904ecd8675b01",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q022",
+        "poi_id": "poi_48d904ecd8675b01",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q027",
+    "poi_id": "poi_52cb19879814564c",
+    "votes": [
+      {
+        "query_id": "q027",
+        "poi_id": "poi_52cb19879814564c",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q027",
+        "poi_id": "poi_52cb19879814564c",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q014",
+    "poi_id": "poi_3db59323240554fb",
+    "votes": [
+      {
+        "query_id": "q014",
+        "poi_id": "poi_3db59323240554fb",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q014",
+        "poi_id": "poi_3db59323240554fb",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q016",
+    "poi_id": "poi_b995765f52c751cb",
+    "votes": [
+      {
+        "query_id": "q016",
+        "poi_id": "poi_b995765f52c751cb",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q016",
+        "poi_id": "poi_b995765f52c751cb",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q036",
+    "poi_id": "poi_c8c5b861538b548e",
+    "votes": [
+      {
+        "query_id": "q036",
+        "poi_id": "poi_c8c5b861538b548e",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q036",
+        "poi_id": "poi_c8c5b861538b548e",
+        "relevance": "1",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q034",
+    "poi_id": "poi_4fdf84acff405c45",
+    "votes": [
+      {
+        "query_id": "q034",
+        "poi_id": "poi_4fdf84acff405c45",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q034",
+        "poi_id": "poi_4fdf84acff405c45",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q027",
+    "poi_id": "poi_795407a3c97858d6",
+    "votes": [
+      {
+        "query_id": "q027",
+        "poi_id": "poi_795407a3c97858d6",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q027",
+        "poi_id": "poi_795407a3c97858d6",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q022",
+    "poi_id": "poi_2e750e7e52a953fe",
+    "votes": [
+      {
+        "query_id": "q022",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q022",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q026",
+    "poi_id": "poi_5bbc46e2d1d4557b",
+    "votes": [
+      {
+        "query_id": "q026",
+        "poi_id": "poi_5bbc46e2d1d4557b",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q026",
+        "poi_id": "poi_5bbc46e2d1d4557b",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q001",
+    "poi_id": "poi_1849c11b4b0357e6",
+    "votes": [
+      {
+        "query_id": "q001",
+        "poi_id": "poi_1849c11b4b0357e6",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q001",
+        "poi_id": "poi_1849c11b4b0357e6",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q026",
+    "poi_id": "poi_51acb7c1ad5a5d83",
+    "votes": [
+      {
+        "query_id": "q026",
+        "poi_id": "poi_51acb7c1ad5a5d83",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q026",
+        "poi_id": "poi_51acb7c1ad5a5d83",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q032",
+    "poi_id": "poi_b2702fa90b2b5962",
+    "votes": [
+      {
+        "query_id": "q032",
+        "poi_id": "poi_b2702fa90b2b5962",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q032",
+        "poi_id": "poi_b2702fa90b2b5962",
+        "relevance": "2",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q031",
+    "poi_id": "poi_e056b1ff92c2557d",
+    "votes": [
+      {
+        "query_id": "q031",
+        "poi_id": "poi_e056b1ff92c2557d",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q031",
+        "poi_id": "poi_e056b1ff92c2557d",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q040",
+    "poi_id": "poi_fdd25544c7225811",
+    "votes": [
+      {
+        "query_id": "q040",
+        "poi_id": "poi_fdd25544c7225811",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q040",
+        "poi_id": "poi_fdd25544c7225811",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q026",
+    "poi_id": "poi_7409896a54185d5f",
+    "votes": [
+      {
+        "query_id": "q026",
+        "poi_id": "poi_7409896a54185d5f",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q026",
+        "poi_id": "poi_7409896a54185d5f",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q006",
+    "poi_id": "poi_5c1d5d71dcfa5d7f",
+    "votes": [
+      {
+        "query_id": "q006",
+        "poi_id": "poi_5c1d5d71dcfa5d7f",
+        "relevance": "2",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q006",
+        "poi_id": "poi_5c1d5d71dcfa5d7f",
+        "relevance": "3",
+        "annotator_id": "ann_02"
+      }
+    ]
+  },
+  {
+    "query_id": "q036",
+    "poi_id": "poi_2e750e7e52a953fe",
+    "votes": [
+      {
+        "query_id": "q036",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "1",
+        "annotator_id": "ann_01"
+      },
+      {
+        "query_id": "q036",
+        "poi_id": "poi_2e750e7e52a953fe",
+        "relevance": "0",
+        "annotator_id": "ann_02"
+      }
+    ]
+  }
+]

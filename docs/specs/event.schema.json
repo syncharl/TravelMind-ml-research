@@ -1,0 +1,83 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "recommendation_impression",
+        "recommendation_open",
+        "add_to_route",
+        "exclude_recommendation",
+        "replace_item",
+        "visit_confirmed",
+        "itinerary_item_created"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "anonymous_user_id": {
+      "pattern": "^usr_[A-Za-z0-9_-]+$",
+      "title": "Anonymous User Id",
+      "type": "string"
+    },
+    "trip_id": {
+      "minLength": 1,
+      "title": "Trip Id",
+      "type": "string"
+    },
+    "recommendation_run_id": {
+      "minLength": 1,
+      "title": "Recommendation Run Id",
+      "type": "string"
+    },
+    "poi_id": {
+      "minLength": 1,
+      "title": "Poi Id",
+      "type": "string"
+    },
+    "rank": {
+      "minimum": 1,
+      "title": "Rank",
+      "type": "integer"
+    },
+    "model_version": {
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "itinerary_item_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Itinerary Item Id"
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "timestamp",
+    "anonymous_user_id",
+    "trip_id",
+    "recommendation_run_id",
+    "poi_id",
+    "rank",
+    "model_version"
+  ],
+  "title": "Event",
+  "type": "object"
+}

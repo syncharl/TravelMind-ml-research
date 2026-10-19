@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "TripProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "minLength": 1,
+          "title": "City",
+          "type": "string"
+        },
+        "interests": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Interests",
+          "type": "array"
+        },
+        "avoid_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Avoid Tags",
+          "type": "array"
+        },
+        "budget_level": {
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Budget Level",
+          "type": "integer"
+        },
+        "pace": {
+          "anyOf": [
+            {
+              "enum": [
+                "relaxed",
+                "balanced",
+                "active"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pace"
+        },
+        "free_text": {
+          "default": "",
+          "title": "Free Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "city",
+        "interests",
+        "budget_level"
+      ],
+      "title": "TripProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "$ref": "#/$defs/TripProfile"
+    },
+    "top_k": {
+      "default": 10,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "profile"
+  ],
+  "title": "RecommendRequest",
+  "type": "object"
+}

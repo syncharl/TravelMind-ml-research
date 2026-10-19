@@ -1,0 +1,9 @@
+active_model: E3
+validation_status: awaiting_human_labels
+ranker_version: content-context-v1
+feature_version: v1
+weights_version: initial-v1
+profile_template_version: v1
+embedding_model: intfloat/multilingual-e5-small
+weights: {semantic: 0.55, category: 0.20, budget: 0.10, popularity: 0.08, freshness: 0.07}
+rules_weights: {category: 0.70, budget: 0.20, freshness: 0.10}

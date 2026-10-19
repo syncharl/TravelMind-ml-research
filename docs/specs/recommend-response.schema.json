@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "Recommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "poi_id": {
+          "title": "Poi Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "breakdown": {
+          "$ref": "#/$defs/ScoreBreakdown"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "visit_duration_min": {
+          "title": "Visit Duration Min",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "poi_id",
+        "name",
+        "score",
+        "rank",
+        "breakdown",
+        "reasons",
+        "visit_duration_min"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    },
+    "ScoreBreakdown": {
+      "additionalProperties": false,
+      "properties": {
+        "semantic": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Semantic",
+          "type": "number"
+        },
+        "category": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Category",
+          "type": "number"
+        },
+        "budget": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Budget",
+          "type": "number"
+        },
+        "popularity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Popularity",
+          "type": "number"
+        },
+        "freshness": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Freshness",
+          "type": "number"
+        }
+      },
+      "required": [
+        "semantic",
+        "category",
+        "budget",
+        "popularity",
+        "freshness"
+      ],
+      "title": "ScoreBreakdown",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "recommendation_run_id": {
+      "title": "Recommendation Run Id",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "validation_status": {
+      "title": "Validation Status",
+      "type": "string"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Versions",
+      "type": "object"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Recommendation"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "recommendation_run_id",
+    "model_version",
+    "validation_status",
+    "versions",
+    "items"
+  ],
+  "title": "RecommendResponse",
+  "type": "object"
+}

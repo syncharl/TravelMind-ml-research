@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "RoutePOI": {
+      "additionalProperties": false,
+      "properties": {
+        "poi_id": {
+          "minLength": 1,
+          "title": "Poi Id",
+          "type": "string"
+        },
+        "utility": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Utility",
+          "type": "number"
+        },
+        "visit_duration_min": {
+          "exclusiveMinimum": 0,
+          "title": "Visit Duration Min",
+          "type": "integer"
+        },
+        "open_minute": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Open Minute"
+        },
+        "close_minute": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Close Minute"
+        },
+        "mandatory": {
+          "default": false,
+          "title": "Mandatory",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "poi_id",
+        "utility",
+        "visit_duration_min"
+      ],
+      "title": "RoutePOI",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "day_start_min": {
+      "exclusiveMaximum": 1440,
+      "minimum": 0,
+      "title": "Day Start Min",
+      "type": "integer"
+    },
+    "day_end_min": {
+      "exclusiveMinimum": 0,
+      "maximum": 1440,
+      "title": "Day End Min",
+      "type": "integer"
+    },
+    "pois": {
+      "items": {
+        "$ref": "#/$defs/RoutePOI"
+      },
+      "maxItems": 50,
+      "title": "Pois",
+      "type": "array"
+    },
+    "travel_time_matrix_min": {
+      "items": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "title": "Travel Time Matrix Min",
+      "type": "array"
+    }
+  },
+  "required": [
+    "day_start_min",
+    "day_end_min",
+    "pois",
+    "travel_time_matrix_min"
+  ],
+  "title": "RouteRequest",
+  "type": "object"
+}

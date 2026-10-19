@@ -1,0 +1,23 @@
+{
+  "requests": 100,
+  "warmup": 10,
+  "concurrency": 1,
+  "device": "cpu",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "python": "3.12.14",
+  "poi_count": 5689,
+  "dataset_sha256": "ddb4a0bf5948f9074f2e66ad5a3d771850823d64a16ada0af74fa0b5559bcf46",
+  "p50_ms": 128.6445835721679,
+  "p95_ms": 210.1780625525862,
+  "min_ms": 119.39208302646875,
+  "max_ms": 231.47320898715407,
+  "includes": [
+    "HTTP",
+    "query embedding",
+    "ranking",
+    "SQLite run persistence"
+  ],
+  "cpu": "Apple M2 Pro",
+  "targets_passed": true
+}
