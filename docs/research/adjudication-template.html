@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TravelMind · Разрешение конфликтов</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f6f5;color:#17342e}
+*{box-sizing:border-box}main{max-width:930px;margin:26px auto;padding:30px;background:white;border-radius:18px;box-shadow:0 8px 34px #1c38230d}
+h1{margin:6px 0}h2{margin:0 0 8px;font-size:20px}h3{margin:22px 0 8px}small,.muted{color:#53665f}header{border-bottom:1px solid #dfe7e2;padding-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#f4f7f5;padding:18px;border-radius:12px}.votes{display:flex;gap:12px;flex-wrap:wrap}.vote{padding:10px 15px;background:#e7eeeb;border-radius:9px}.vote strong{font-size:22px}
+button,input,textarea{font:inherit;border:1px solid #bdcdc4;border-radius:9px;padding:10px;background:white}button{cursor:pointer}button.primary{background:#155c43;color:white}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8fceb5}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0}.grades{display:flex;gap:12px;flex-wrap:wrap}.grades label{cursor:pointer;background:#f2f7f3;padding:12px;border:1px solid #ccddd1;border-radius:8px}.grades input{margin-right:8px}
+textarea{width:100%;min-height:85px;resize:vertical}input[type=text]{width:160px}#status{font-weight:600;color:#12674c}#empty{display:none}
+@media(max-width:680px){main{margin:0;padding:18px;border-radius:0}.grid{grid-template-columns:1fr}}
+</style>
+</head><body><main>
+<header><small>TRAVELMIND · HUMAN BENCHMARK · OFFLINE</small><h1>Разрешение конфликтов</h1>
+<p>Изучите профиль и место, выберите окончательную оценку от 0 до 3. Данные остаются в вашем браузере до экспорта CSV. Это независимое решение координатора, а не среднее оценок.</p>
+<label>Анонимный ID координатора <input id="ann" type="text" value="ann_03" pattern="ann_[A-Za-z0-9_-]+" maxlength="80"></label>
+<p id="progress" role="status"></p></header>
+<section id="empty"><p>Неразрешённых конфликтов в данном файле нет.</p></section>
+<section id="case">
+<h3>Профиль поездки</h3><div class="panel" id="profile"></div>
+<h3>Достопримечательность</h3><div class="panel"><h2 id="poi_name"></h2><div id="poi_details"></div><p id="poi_desc"></p></div>
+<h3>Разошедшиеся оценки</h3><div id="votes" class="votes"></div>
+<h3>Итоговое решение</h3>
+<div class="grades">
+<label><input type="radio" name="grade" value="0">0 · Не подходит</label>
+<label><input type="radio" name="grade" value="1">1 · Слабо</label>
+<label><input type="radio" name="grade" value="2">2 · Подходит</label>
+<label><input type="radio" name="grade" value="3">3 · Отлично</label>
+</div>
+<p><label for="reason">Основание решения (сохраняется только локально, не попадает в CSV)</label></p>
+<textarea id="reason" placeholder="Почему принята эта оценка?"></textarea>
+<div class="controls"><button id="prev">← Назад</button><button id="next">Далее →</button>
+<button id="next_unresolved">К неразрешённому</button><button class="primary" id="export">Экспорт CSV</button></div>
+<p id="status" aria-live="polite"></p><small>Экспортируйте CSV перед сменой браузера или очисткой его данных. Импорт выполняется отдельным Python-скриптом и не переписывает чужие решения без разрешения.</small>
+</section></main>
+<script>
+'use strict';
+const cases=__CASE_DATA__;
+const storageKey='travelmind-adjudication-__DATA_KEY__';
+const $=id=>document.getElementById(id);
+const key=t=>t.query_id+'|'+t.poi_id;
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(_){state={}}
+for(const t of cases){if(t.existing!==null&&!state[key(t)])state[key(t)]={relevance:Number(t.existing),reason:'Ранее принятое решение'}}
+let index=0;
+function persist(){localStorage.setItem(storageKey,JSON.stringify(state))}
+function esc(v){return String(v??'—')}
+function update(){
+ $('empty').style.display=cases.length?'none':'block';$('case').style.display=cases.length?'block':'none';
+ if(!cases.length){$('progress').textContent='0 конфликтов';return}
+ const t=cases[index],d=state[key(t)];
+ const pending=cases.filter(c=>!state[key(c)]).length;
+ $('progress').textContent=`Конфликт ${index+1} из ${cases.length} · осталось без решения: ${pending}`;
+ $('profile').textContent=`${esc(t.profile.interests.join(', '))}. ${esc(t.profile.free_text)} Темп: ${esc(t.profile.pace)}. Бюджет: ${esc(t.profile.budget_level)}/4. Избегать: ${t.profile.avoid_tags.join(', ')||'не указано'}.`;
+ $('poi_name').textContent=esc(t.poi.name);
+ $('poi_details').textContent=`ID: ${esc(t.poi.poi_id)} · Категория: ${esc(t.poi.category)} · Теги: ${esc(t.poi.tags.join(', '))} · Цена: ${esc(t.poi.price_level)} · Часы: ${esc(t.poi.opening_hours)}`;
+ $('poi_desc').textContent=t.poi.description||'Описание отсутствует';
+ $('votes').replaceChildren();for(const v of t.votes){const e=document.createElement('div');e.className='vote';const b=document.createElement('strong');b.textContent=esc(v.relevance);e.append(b,document.createTextNode(' · '+esc(v.annotator_id)));$('votes').append(e)}
+ document.querySelectorAll('input[name=grade]').forEach(r=>{r.checked=!!d&&Number(r.value)===Number(d.relevance)});
+ $('reason').value=d?.reason||'';
+ $('status').textContent=d?`Выбрано: ${d.relevance}`:'Оценка ещё не выбрана';
+}
+function select(v){const t=cases[index];state[key(t)]={relevance:Number(v),reason:$('reason').value};persist();update()}
+document.querySelectorAll('input[name=grade]').forEach(r=>r.addEventListener('change',()=>{if(r.checked)select(r.value)}));
+$('reason').addEventListener('input',()=>{const d=state[key(cases[index])];if(d){d.reason=$('reason').value;persist()}});
+$('prev').onclick=()=>{index=Math.max(0,index-1);update()};
+$('next').onclick=()=>{index=Math.min(cases.length-1,index+1);update()};
+$('next_unresolved').onclick=()=>{for(let i=1;i<=cases.length;i++){const j=(index+i)%cases.length;if(!state[key(cases[j])]){index=j;break}}update()};
+function csvCell(value){return '"'+String(value).replaceAll('"','""')+'"'}
+$('export').onclick=()=>{
+ const ann=$('ann').value.trim();if(!/^ann_[A-Za-z0-9_-]+$/.test(ann)){alert('Нужен анонимный ID вида ann_03');return}
+ const missing=cases.filter(t=>!state[key(t)]).length;
+ if(missing&&!confirm(`Без решения ${missing} конфликтов. Экспортировать только принятые решения?`))return;
+ const rows=cases.filter(t=>state[key(t)]).map(t=>[t.query_id,t.poi_id,state[key(t)].relevance,ann]);
+ const lines=['query_id,poi_id,relevance,annotator_id',...rows.map(r=>r.map(csvCell).join(','))];
+ const blob=new Blob(['\ufeff'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='adjudication_decisions.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);
+};
+update();
+</script>
+</body></html>

@@ -1,0 +1,28 @@
+{
+  "poi_csv_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+  "count": 5689,
+  "category_counts": {
+    "art": 1083,
+    "attraction": 505,
+    "history": 2788,
+    "market": 129,
+    "museum": 366,
+    "park": 533,
+    "theatre": 255,
+    "viewpoint": 30
+  },
+  "without_description": 0,
+  "without_opening_hours": 0,
+  "without_complete_coordinates": 0,
+  "partial_coordinates": [],
+  "expected_bbox": [
+    36.7,
+    55.1,
+    38.1,
+    56.1
+  ],
+  "outside_expected_bbox": [],
+  "old_ingestion_manifest_matches": false,
+  "passed_preflight": true,
+  "limitations": "Schema/geographic consistency only; this is not a refreshed ingestion quality or provenance report"
+}

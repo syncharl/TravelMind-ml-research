@@ -11,6 +11,7 @@ data/external/
 data/processed/
 data/final/
 data/embeddings/
+data/embeddings_backup/
 data/annotation/
 data/events/
 artifacts/*
@@ -18,3 +19,7 @@ artifacts/*
 *.sqlite*
 
 dist/
+
+# Dataset Update snapshots and patch backups
+# data/benchmarks/
+*.before_snapshot_taxonomy.bak

@@ -1,0 +1,27 @@
+{
+  "format": "travelmind-dataset-snapshot-v1",
+  "version": "v1",
+  "created_at": "2026-10-19T19:26:29.208799+00:00",
+  "files_sha256": {
+    "adjudication.csv": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+    "adjudication.csv.bak.20261019T202220Z": "10585b5f405dedec49722ee2497e16d4603070ec72ae887a1d4b324e20eceb2b",
+    "adjudication.csv.bak.20261019T203902Z": "259dd907ee19425d72e3ce0576d11d7e98ff5ac423466bb0cbdad2b0f51c90c9",
+    "adjudication.csv.bak.20261023T171657Z": "259dd907ee19425d72e3ce0576d11d7e98ff5ac423466bb0cbdad2b0f51c90c9",
+    "adjudication.csv.bak.20261023T174017Z": "30e120b483dc871e7837a990d9192cf876708429b15c1eb922e42f2f90808d95",
+    "adjudication.csv.bak.20261023T174442Z": "30e120b483dc871e7837a990d9192cf876708429b15c1eb922e42f2f90808d95",
+    "embeddings/embeddings.npy": "88448786a7eb07f4acf18ee8605b62b794436479977e8b38ce9c8a36ce46d373",
+    "embeddings/poi_ids.json": "14135e40b50c4204b1a344cf19159f99fc756e3c83e43fabb16ffb8b3e7400b7",
+    "judgements.csv": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+    "pois.csv": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+    "profiles.csv": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+    "ranker.yaml": "ddaa5992454d3b6f5d6e5ce76c06db3acf05eb68a37f90c0b48798eeb7c193d5",
+    "split.json": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+    "taxonomy.yaml": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a"
+  },
+  "source": "baseline",
+  "poi_count": 5689,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_model_version": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "poi_text_code_sha256": "5c089b3f271780c039050b74764c79aedfad711b0b5e6d53178914f431102183",
+  "sealed_at": "2026-10-24T05:47:47.398102+00:00"
+}
