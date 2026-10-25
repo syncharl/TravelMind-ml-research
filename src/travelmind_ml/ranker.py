@@ -8,8 +8,8 @@ from .text import normalize_tokens, profile_to_text
 class ContentContextRanker:
     def __init__(self, embedder, config_path="configs/ranker.yaml", taxonomy_path="configs/taxonomy.yaml"):
         self.embedder = embedder
-        self.config = yaml.safe_load(Path(config_path).read_text())
-        self.taxonomy = yaml.safe_load(Path(taxonomy_path).read_text())
+        self.config = yaml.safe_load(Path(config_path).read_text(encoding="utf-8"))
+        self.taxonomy = yaml.safe_load(Path(taxonomy_path).read_text(encoding="utf-8"))
         self.weights = self.config["weights"]
         self.rules_weights = self.config["rules_weights"]
         if self.config["active_model"] not in {"E0", "E1", "E2", "E3"}:
@@ -44,14 +44,21 @@ class ContentContextRanker:
             and not (self.tokens(profile.avoid_tags) & self.tokens([poi.category] + poi.tags))
         )
 
-    def features(self, profile, pois, embeddings):
-        if embeddings.shape[0] != len(pois):
-            raise ValueError("Embeddings not aligned")
+    def features(self, profile, pois, embeddings=None, *, include_semantic=True):
+        """Use semantic=0 as an uncomputed sentinel for the E0/E1 breakdown."""
+        if include_semantic:
+            if embeddings is None:
+                raise ValueError("Precomputed embeddings required")
+            if embeddings.shape[0] != len(pois):
+                raise ValueError("Embeddings not aligned")
         indices = [i for i, p in enumerate(pois) if self.eligible(profile, p)]
         if not indices:
             return []
-        query = self.embedder.encode_queries([profile_to_text(profile)])[0]
-        semantic = np.clip((embeddings[indices] @ query + 1) / 2, 0, 1)
+        if include_semantic:
+            query = self.embedder.encode_queries([profile_to_text(profile)])[0]
+            semantic = np.clip((embeddings[indices] @ query + 1) / 2, 0, 1)
+        else:
+            semantic = np.zeros(len(indices))
         result = []
         for i, s in zip(indices, semantic, strict=True):
             p = pois[i]
@@ -83,13 +90,11 @@ class ContentContextRanker:
         return result
 
     def recommend(self, profile, pois, top_k=10, poi_embeddings=None, variant=None):
-        if poi_embeddings is None:
-            raise ValueError("Precomputed embeddings required")
         variant = variant or self.config["active_model"]
         if variant not in {"E0", "E1", "E2", "E3"}:
             raise ValueError("Unknown ranker")
         result = []
-        for p, f in self.features(profile, pois, poi_embeddings):
+        for p, f in self.features(profile, pois, poi_embeddings, include_semantic=variant in {"E2", "E3"}):
             score = {
                 "E0": f["popularity"],
                 "E1": sum(self.rules_weights[k] * f[k] for k in self.rules_weights),

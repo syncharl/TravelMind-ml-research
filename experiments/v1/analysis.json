@@ -1,0 +1,2189 @@
+{
+  "schema_version": "travelmind-v1-posthoc-analysis-1",
+  "status": "post_hoc_saved_outputs_only",
+  "inference_performed": false,
+  "holdout_reexecuted": false,
+  "bootstrap": {
+    "unit": "profile",
+    "method": "paired percentile 95%",
+    "seed": 42,
+    "resamples": 20000,
+    "rng": "numpy.default_rng/PCG64",
+    "numpy_version": "2.5.3"
+  },
+  "analysis_code_sha256": "ce1da98c828c68596c40324fff0e87bf28eb7657f91b6f7d2fd9aa9f9fc9e121",
+  "sources_sha256": {
+    "data/benchmarks/v1/adjudication.csv": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+    "data/benchmarks/v1/judgements.csv": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+    "data/benchmarks/v1/manifest.json": "fd8c28b3a098afccea9fdf8a2721d71cf29b41fc7bda02c17a760978db33ceb9",
+    "data/benchmarks/v1/pois.csv": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+    "data/benchmarks/v1/profiles.csv": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+    "data/benchmarks/v1/split.json": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+    "reports/dataset_validation.json": "41d1d7c33319d28fa4944f6d824ebb8f693625e8cdf35ed115a690265c07a0d5",
+    "reports/experiments/v1/baseline_control/exp_a8b3600b8e5a.json": "b4e07d70086e753b968de21f5e1828e533a7837c1b8a9af262a217e6948822a3",
+    "reports/experiments/v1/candidate_control/exp_13c9f942e89d.json": "62d013b03d32708ab830a0440f6d0ea3886706b52e513caff8eaf6be033d2287",
+    "reports/experiments/v1/exp_8a0916fa39a3.json": "42424f762830a37d44ba3e531b4f5e7d0c1859dd5fe50e595343b1340ed52b24",
+    "reports/experiments/v1/exp_aae40284efc7.json": "21f7d76377dbf852b9384d9d2f67afde8f986c6878475b6bc0f7a7c726e452fd",
+    "reports/experiments/v1/exp_f7dc9eff9576.json": "26b457e01d41aaf3f0e4e6d55385e416075eb3cd232b4048c942e0d729325a99",
+    "reports/v1_final_coverage.json": "62511eaf343c68069b039945f5fd70d422b0d9995973c963f84da5796f964438"
+  },
+  "report_fingerprint_checks": {
+    "dev_initial_earlier_labels": [
+      {
+        "path": "data/benchmarks/v1/pois.csv",
+        "expected": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "actual": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "lf_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "crlf_sha256": "3147edc07e593dc5cf7f4528f468373f47424a4a6d4d0b2f21a496d77f891b7a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/profiles.csv",
+        "expected": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "actual": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "lf_sha256": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "crlf_sha256": "5ce6f1a2dd6b7821cbf8f54bd860b1052ae7bbf99da9f85aede786cd31b18ff9",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/judgements.csv",
+        "expected": "c142b01a4db800b5c469c7d1b131b73b484b29012cf0a5bbe2c390b9af5ea1f6",
+        "actual": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "lf_sha256": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "crlf_sha256": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "raw_matches": false,
+        "classification": "content_differs_or_missing"
+      },
+      {
+        "path": "data/benchmarks/v1/split.json",
+        "expected": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "actual": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "lf_sha256": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "crlf_sha256": "3311062dfe7c1a6d92947082924524f18cdd1be1d08d3236da87ec60dabbb2ee",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/ranker.yaml",
+        "expected": "ddaa5992454d3b6f5d6e5ce76c06db3acf05eb68a37f90c0b48798eeb7c193d5",
+        "actual": "ddaa5992454d3b6f5d6e5ce76c06db3acf05eb68a37f90c0b48798eeb7c193d5",
+        "lf_sha256": "ddaa5992454d3b6f5d6e5ce76c06db3acf05eb68a37f90c0b48798eeb7c193d5",
+        "crlf_sha256": "94030b26d808b6943c96aecfe3e8c2f0bf42dddebe53a77239ad3ced8edfc299",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/embeddings/manifest.json",
+        "expected": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "actual": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "lf_sha256": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "crlf_sha256": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/taxonomy.yaml",
+        "expected": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "actual": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "lf_sha256": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "crlf_sha256": "c24a0e18d47bc09d42437e7041d84830ce3b506aeebc4230a75b742b790542af",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/adjudication.csv",
+        "expected": "259dd907ee19425d72e3ce0576d11d7e98ff5ac423466bb0cbdad2b0f51c90c9",
+        "actual": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "lf_sha256": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "crlf_sha256": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "raw_matches": false,
+        "classification": "content_differs_or_missing"
+      }
+    ],
+    "dev_final": [
+      {
+        "path": "data/benchmarks/v1/pois.csv",
+        "expected": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "actual": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "lf_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "crlf_sha256": "3147edc07e593dc5cf7f4528f468373f47424a4a6d4d0b2f21a496d77f891b7a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/profiles.csv",
+        "expected": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "actual": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "lf_sha256": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "crlf_sha256": "5ce6f1a2dd6b7821cbf8f54bd860b1052ae7bbf99da9f85aede786cd31b18ff9",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/judgements.csv",
+        "expected": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "actual": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "lf_sha256": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "crlf_sha256": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/split.json",
+        "expected": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "actual": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "lf_sha256": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "crlf_sha256": "3311062dfe7c1a6d92947082924524f18cdd1be1d08d3236da87ec60dabbb2ee",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "configs/ranker.candidate.yaml",
+        "expected": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "actual": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "lf_sha256": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "crlf_sha256": "c9ecd304968206211cad7e0af6d2b44431322746cd95bf4896bbdb8c8331517a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/embeddings/manifest.json",
+        "expected": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "actual": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "lf_sha256": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "crlf_sha256": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/taxonomy.yaml",
+        "expected": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "actual": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "lf_sha256": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "crlf_sha256": "c24a0e18d47bc09d42437e7041d84830ce3b506aeebc4230a75b742b790542af",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/adjudication.csv",
+        "expected": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "actual": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "lf_sha256": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "crlf_sha256": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      }
+    ],
+    "dev_initial_control": [
+      {
+        "path": "data/benchmarks/v1/pois.csv",
+        "expected": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "actual": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "lf_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "crlf_sha256": "3147edc07e593dc5cf7f4528f468373f47424a4a6d4d0b2f21a496d77f891b7a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/profiles.csv",
+        "expected": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "actual": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "lf_sha256": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "crlf_sha256": "5ce6f1a2dd6b7821cbf8f54bd860b1052ae7bbf99da9f85aede786cd31b18ff9",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/judgements.csv",
+        "expected": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "actual": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "lf_sha256": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "crlf_sha256": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/split.json",
+        "expected": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "actual": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "lf_sha256": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "crlf_sha256": "3311062dfe7c1a6d92947082924524f18cdd1be1d08d3236da87ec60dabbb2ee",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/ranker.yaml",
+        "expected": "ddaa5992454d3b6f5d6e5ce76c06db3acf05eb68a37f90c0b48798eeb7c193d5",
+        "actual": "ddaa5992454d3b6f5d6e5ce76c06db3acf05eb68a37f90c0b48798eeb7c193d5",
+        "lf_sha256": "ddaa5992454d3b6f5d6e5ce76c06db3acf05eb68a37f90c0b48798eeb7c193d5",
+        "crlf_sha256": "94030b26d808b6943c96aecfe3e8c2f0bf42dddebe53a77239ad3ced8edfc299",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/embeddings/manifest.json",
+        "expected": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "actual": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "lf_sha256": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "crlf_sha256": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/taxonomy.yaml",
+        "expected": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "actual": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "lf_sha256": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "crlf_sha256": "c24a0e18d47bc09d42437e7041d84830ce3b506aeebc4230a75b742b790542af",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/adjudication.csv",
+        "expected": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "actual": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "lf_sha256": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "crlf_sha256": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      }
+    ],
+    "dev_candidate_control": [
+      {
+        "path": "data/benchmarks/v1/pois.csv",
+        "expected": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "actual": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "lf_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "crlf_sha256": "3147edc07e593dc5cf7f4528f468373f47424a4a6d4d0b2f21a496d77f891b7a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/profiles.csv",
+        "expected": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "actual": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "lf_sha256": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "crlf_sha256": "5ce6f1a2dd6b7821cbf8f54bd860b1052ae7bbf99da9f85aede786cd31b18ff9",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/judgements.csv",
+        "expected": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "actual": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "lf_sha256": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "crlf_sha256": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/split.json",
+        "expected": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "actual": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "lf_sha256": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "crlf_sha256": "3311062dfe7c1a6d92947082924524f18cdd1be1d08d3236da87ec60dabbb2ee",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "configs/ranker.candidate.yaml",
+        "expected": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "actual": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "lf_sha256": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "crlf_sha256": "c9ecd304968206211cad7e0af6d2b44431322746cd95bf4896bbdb8c8331517a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/embeddings/manifest.json",
+        "expected": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "actual": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "lf_sha256": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "crlf_sha256": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/taxonomy.yaml",
+        "expected": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "actual": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "lf_sha256": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "crlf_sha256": "c24a0e18d47bc09d42437e7041d84830ce3b506aeebc4230a75b742b790542af",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/adjudication.csv",
+        "expected": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "actual": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "lf_sha256": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "crlf_sha256": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      }
+    ],
+    "test_final": [
+      {
+        "path": "data/benchmarks/v1/pois.csv",
+        "expected": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "actual": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "lf_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+        "crlf_sha256": "3147edc07e593dc5cf7f4528f468373f47424a4a6d4d0b2f21a496d77f891b7a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/profiles.csv",
+        "expected": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "actual": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "lf_sha256": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+        "crlf_sha256": "5ce6f1a2dd6b7821cbf8f54bd860b1052ae7bbf99da9f85aede786cd31b18ff9",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/judgements.csv",
+        "expected": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "actual": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "lf_sha256": "a273366c0c0b9d1c6cbbbb79aee6b18c7e3cbad4263c7cc1e7ec115838194414",
+        "crlf_sha256": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/split.json",
+        "expected": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "actual": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "lf_sha256": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+        "crlf_sha256": "3311062dfe7c1a6d92947082924524f18cdd1be1d08d3236da87ec60dabbb2ee",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "configs/ranker.tuned.yaml",
+        "expected": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "actual": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "lf_sha256": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+        "crlf_sha256": "c9ecd304968206211cad7e0af6d2b44431322746cd95bf4896bbdb8c8331517a",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/embeddings/manifest.json",
+        "expected": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "actual": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "lf_sha256": "1efd15c032036fc19b3a3fd2c1d75c6dc00d9a2b68deb747d5dfe2a1de643583",
+        "crlf_sha256": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      },
+      {
+        "path": "data/benchmarks/v1/taxonomy.yaml",
+        "expected": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "actual": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "lf_sha256": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+        "crlf_sha256": "c24a0e18d47bc09d42437e7041d84830ce3b506aeebc4230a75b742b790542af",
+        "raw_matches": true,
+        "classification": "exact"
+      },
+      {
+        "path": "data/benchmarks/v1/adjudication.csv",
+        "expected": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "actual": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "lf_sha256": "afabd7fa8700e1f183cd14483c935c412cccd4a612a4346f46a55502768f8f52",
+        "crlf_sha256": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5",
+        "raw_matches": false,
+        "classification": "line_endings_only"
+      }
+    ]
+  },
+  "e2_e3": {
+    "dev": {
+      "NDCG@10": {
+        "n_profiles": 28,
+        "mean_left": 0.33356013811442414,
+        "mean_right": 0.44681700346503594,
+        "mean_delta_right_minus_left": 0.11325686535061175,
+        "median_delta": 0.08009688502656957,
+        "ci95_percentile": [
+          0.020091758137631744,
+          0.2069788633309276
+        ],
+        "wins_right": 19,
+        "wins_left": 9,
+        "ties": 0,
+        "seed": 42,
+        "resamples": 20000
+      },
+      "Precision@5": {
+        "n_profiles": 28,
+        "mean_left": 0.42857142857142855,
+        "mean_right": 0.4928571428571428,
+        "mean_delta_right_minus_left": 0.06428571428571431,
+        "median_delta": 0.09999999999999998,
+        "ci95_percentile": [
+          -0.050000000000000024,
+          0.1785714285714286
+        ],
+        "wins_right": 14,
+        "wins_left": 8,
+        "ties": 6,
+        "seed": 42,
+        "resamples": 20000
+      }
+    },
+    "test": {
+      "NDCG@10": {
+        "n_profiles": 12,
+        "mean_left": 0.5147155219795001,
+        "mean_right": 0.4448481272804772,
+        "mean_delta_right_minus_left": -0.06986739469902296,
+        "median_delta": 0.04026495879706313,
+        "ci95_percentile": [
+          -0.2553211245268774,
+          0.10697092622090958
+        ],
+        "wins_right": 7,
+        "wins_left": 5,
+        "ties": 0,
+        "seed": 42,
+        "resamples": 20000
+      },
+      "Precision@5": {
+        "n_profiles": 12,
+        "mean_left": 0.5666666666666667,
+        "mean_right": 0.4666666666666666,
+        "mean_delta_right_minus_left": -0.09999999999999998,
+        "median_delta": -0.19999999999999998,
+        "ci95_percentile": [
+          -0.31666666666666665,
+          0.11666666666666674
+        ],
+        "wins_right": 5,
+        "wins_left": 7,
+        "ties": 0,
+        "seed": 42,
+        "resamples": 20000
+      }
+    }
+  },
+  "e3_dev_control_candidate_minus_initial": {
+    "NDCG@10": {
+      "n_profiles": 28,
+      "mean_left": 0.3402152524225972,
+      "mean_right": 0.44681700346503594,
+      "mean_delta_right_minus_left": 0.10660175104243853,
+      "median_delta": 0.11730328848404613,
+      "ci95_percentile": [
+        0.06777478983249918,
+        0.14399078773832402
+      ],
+      "wins_right": 24,
+      "wins_left": 4,
+      "ties": 0,
+      "seed": 42,
+      "resamples": 20000
+    },
+    "Precision@5": {
+      "n_profiles": 28,
+      "mean_left": 0.457142857142857,
+      "mean_right": 0.4928571428571428,
+      "mean_delta_right_minus_left": 0.035714285714285705,
+      "median_delta": 0.0,
+      "ci95_percentile": [
+        -0.02857142857142857,
+        0.09999999999999999
+      ],
+      "wins_right": 11,
+      "wins_left": 7,
+      "ties": 10,
+      "seed": 42,
+      "resamples": 20000
+    }
+  },
+  "subgroups_exploratory_ndcg": [
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "архитектура | история",
+      "n_profiles": 3,
+      "query_ids": [
+        "q017",
+        "q019",
+        "q020"
+      ],
+      "mean_delta_E3_minus_E2": 0.5396693806557368
+    },
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "музеи | история",
+      "n_profiles": 2,
+      "query_ids": [
+        "q004",
+        "q005"
+      ],
+      "mean_delta_E3_minus_E2": 0.0079140910468391
+    },
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "музеи | парки",
+      "n_profiles": 4,
+      "query_ids": [
+        "q036",
+        "q037",
+        "q038",
+        "q040"
+      ],
+      "mean_delta_E3_minus_E2": 0.042202720441785566
+    },
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "парки | прогулки",
+      "n_profiles": 4,
+      "query_ids": [
+        "q011",
+        "q012",
+        "q013",
+        "q014"
+      ],
+      "mean_delta_E3_minus_E2": 0.05415530684229348
+    },
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "рынки | достопримечательности",
+      "n_profiles": 5,
+      "query_ids": [
+        "q031",
+        "q032",
+        "q033",
+        "q034",
+        "q035"
+      ],
+      "mean_delta_E3_minus_E2": 0.31777010201315725
+    },
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "смотровые площадки | виды",
+      "n_profiles": 5,
+      "query_ids": [
+        "q021",
+        "q022",
+        "q023",
+        "q024",
+        "q025"
+      ],
+      "mean_delta_E3_minus_E2": 0.1004275765456943
+    },
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "современное искусство | галереи",
+      "n_profiles": 1,
+      "query_ids": [
+        "q010"
+      ],
+      "mean_delta_E3_minus_E2": -0.5106595776708358
+    },
+    {
+      "split": "dev",
+      "field": "interests",
+      "value": "театр | искусство",
+      "n_profiles": 4,
+      "query_ids": [
+        "q026",
+        "q027",
+        "q029",
+        "q030"
+      ],
+      "mean_delta_E3_minus_E2": -0.10735125462587423
+    },
+    {
+      "split": "dev",
+      "field": "budget_level",
+      "value": "0",
+      "n_profiles": 5,
+      "query_ids": [
+        "q011",
+        "q021",
+        "q026",
+        "q031",
+        "q036"
+      ],
+      "mean_delta_E3_minus_E2": 0.015966823969944484
+    },
+    {
+      "split": "dev",
+      "field": "budget_level",
+      "value": "1",
+      "n_profiles": 6,
+      "query_ids": [
+        "q012",
+        "q017",
+        "q022",
+        "q027",
+        "q032",
+        "q037"
+      ],
+      "mean_delta_E3_minus_E2": 0.2597447800900495
+    },
+    {
+      "split": "dev",
+      "field": "budget_level",
+      "value": "2",
+      "n_profiles": 4,
+      "query_ids": [
+        "q013",
+        "q023",
+        "q033",
+        "q038"
+      ],
+      "mean_delta_E3_minus_E2": 0.10891214914119451
+    },
+    {
+      "split": "dev",
+      "field": "budget_level",
+      "value": "3",
+      "n_profiles": 6,
+      "query_ids": [
+        "q004",
+        "q014",
+        "q019",
+        "q024",
+        "q029",
+        "q034"
+      ],
+      "mean_delta_E3_minus_E2": 0.15758206281344997
+    },
+    {
+      "split": "dev",
+      "field": "budget_level",
+      "value": "4",
+      "n_profiles": 7,
+      "query_ids": [
+        "q005",
+        "q010",
+        "q020",
+        "q025",
+        "q030",
+        "q035",
+        "q040"
+      ],
+      "mean_delta_E3_minus_E2": 0.021678350854518882
+    },
+    {
+      "split": "dev",
+      "field": "pace",
+      "value": "active",
+      "n_profiles": 4,
+      "query_ids": [
+        "q013",
+        "q023",
+        "q033",
+        "q038"
+      ],
+      "mean_delta_E3_minus_E2": 0.10891214914119451
+    },
+    {
+      "split": "dev",
+      "field": "pace",
+      "value": "balanced",
+      "n_profiles": 13,
+      "query_ids": [
+        "q005",
+        "q010",
+        "q012",
+        "q017",
+        "q020",
+        "q022",
+        "q025",
+        "q027",
+        "q030",
+        "q032",
+        "q035",
+        "q037",
+        "q040"
+      ],
+      "mean_delta_E3_minus_E2": 0.1315551643478407
+    },
+    {
+      "split": "dev",
+      "field": "pace",
+      "value": "relaxed",
+      "n_profiles": 11,
+      "query_ids": [
+        "q004",
+        "q011",
+        "q014",
+        "q019",
+        "q021",
+        "q024",
+        "q026",
+        "q029",
+        "q031",
+        "q034",
+        "q036"
+      ],
+      "mean_delta_E3_minus_E2": 0.09321149970276564
+    },
+    {
+      "split": "test",
+      "field": "interests",
+      "value": "архитектура | история",
+      "n_profiles": 2,
+      "query_ids": [
+        "q016",
+        "q018"
+      ],
+      "mean_delta_E3_minus_E2": 0.2886081680190231
+    },
+    {
+      "split": "test",
+      "field": "interests",
+      "value": "музеи | история",
+      "n_profiles": 3,
+      "query_ids": [
+        "q001",
+        "q002",
+        "q003"
+      ],
+      "mean_delta_E3_minus_E2": 0.14920700409513474
+    },
+    {
+      "split": "test",
+      "field": "interests",
+      "value": "музеи | парки",
+      "n_profiles": 1,
+      "query_ids": [
+        "q039"
+      ],
+      "mean_delta_E3_minus_E2": 0.019755559337627238
+    },
+    {
+      "split": "test",
+      "field": "interests",
+      "value": "парки | прогулки",
+      "n_profiles": 1,
+      "query_ids": [
+        "q015"
+      ],
+      "mean_delta_E3_minus_E2": -0.1373556748576002
+    },
+    {
+      "split": "test",
+      "field": "interests",
+      "value": "современное искусство | галереи",
+      "n_profiles": 4,
+      "query_ids": [
+        "q006",
+        "q007",
+        "q008",
+        "q009"
+      ],
+      "mean_delta_E3_minus_E2": -0.4601821125448132
+    },
+    {
+      "split": "test",
+      "field": "interests",
+      "value": "театр | искусство",
+      "n_profiles": 1,
+      "query_ids": [
+        "q028"
+      ],
+      "mean_delta_E3_minus_E2": 0.0950824809875
+    },
+    {
+      "split": "test",
+      "field": "budget_level",
+      "value": "0",
+      "n_profiles": 3,
+      "query_ids": [
+        "q001",
+        "q006",
+        "q016"
+      ],
+      "mean_delta_E3_minus_E2": -0.13419203453607267
+    },
+    {
+      "split": "test",
+      "field": "budget_level",
+      "value": "1",
+      "n_profiles": 2,
+      "query_ids": [
+        "q002",
+        "q007"
+      ],
+      "mean_delta_E3_minus_E2": 0.0084464063870799
+    },
+    {
+      "split": "test",
+      "field": "budget_level",
+      "value": "2",
+      "n_profiles": 4,
+      "query_ids": [
+        "q003",
+        "q008",
+        "q018",
+        "q028"
+      ],
+      "mean_delta_E3_minus_E2": 0.04299153712577382
+    },
+    {
+      "split": "test",
+      "field": "budget_level",
+      "value": "3",
+      "n_profiles": 2,
+      "query_ids": [
+        "q009",
+        "q039"
+      ],
+      "mean_delta_E3_minus_E2": -0.24366795959985613
+    },
+    {
+      "split": "test",
+      "field": "budget_level",
+      "value": "4",
+      "n_profiles": 1,
+      "query_ids": [
+        "q015"
+      ],
+      "mean_delta_E3_minus_E2": -0.1373556748576002
+    },
+    {
+      "split": "test",
+      "field": "pace",
+      "value": "active",
+      "n_profiles": 4,
+      "query_ids": [
+        "q003",
+        "q008",
+        "q018",
+        "q028"
+      ],
+      "mean_delta_E3_minus_E2": 0.04299153712577382
+    },
+    {
+      "split": "test",
+      "field": "pace",
+      "value": "balanced",
+      "n_profiles": 3,
+      "query_ids": [
+        "q002",
+        "q007",
+        "q015"
+      ],
+      "mean_delta_E3_minus_E2": -0.0401542873611468
+    },
+    {
+      "split": "test",
+      "field": "pace",
+      "value": "relaxed",
+      "n_profiles": 5,
+      "query_ids": [
+        "q001",
+        "q006",
+        "q009",
+        "q016",
+        "q039"
+      ],
+      "mean_delta_E3_minus_E2": -0.17798240456158604
+    }
+  ],
+  "per_profile": [
+    {
+      "split": "dev",
+      "query_id": "q004",
+      "metric": "NDCG@10",
+      "E2": 0.5792264832333034,
+      "E3": 0.6556907698906714,
+      "delta_E3_minus_E2": 0.07646428665736804,
+      "interests": "музеи | история",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q005",
+      "metric": "NDCG@10",
+      "E2": 0.711482304278946,
+      "E3": 0.6508461997152561,
+      "delta_E3_minus_E2": -0.06063610456368984,
+      "interests": "музеи | история",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q010",
+      "metric": "NDCG@10",
+      "E2": 0.7982541943269941,
+      "E3": 0.2875946166561583,
+      "delta_E3_minus_E2": -0.5106595776708358,
+      "interests": "современное искусство | галереи",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q011",
+      "metric": "NDCG@10",
+      "E2": 0.4478275120091087,
+      "E3": 0.5017289690294563,
+      "delta_E3_minus_E2": 0.0539014570203476,
+      "interests": "парки | прогулки",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q012",
+      "metric": "NDCG@10",
+      "E2": 0.08159452445700885,
+      "E3": 0.29898787729977017,
+      "delta_E3_minus_E2": 0.21739335284276132,
+      "interests": "парки | прогулки",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q013",
+      "metric": "NDCG@10",
+      "E2": 0.10526892466945938,
+      "E3": 0.13886244387355454,
+      "delta_E3_minus_E2": 0.03359351920409516,
+      "interests": "парки | прогулки",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q014",
+      "metric": "NDCG@10",
+      "E2": 0.3045835217372131,
+      "E3": 0.21631642003918292,
+      "delta_E3_minus_E2": -0.08826710169803018,
+      "interests": "парки | прогулки",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q017",
+      "metric": "NDCG@10",
+      "E2": 0.325462494248822,
+      "E3": 0.7938884018555531,
+      "delta_E3_minus_E2": 0.4684259076067311,
+      "interests": "архитектура | история",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q019",
+      "metric": "NDCG@10",
+      "E2": 0.18867374649712398,
+      "E3": 0.7394026247643612,
+      "delta_E3_minus_E2": 0.5507288782672373,
+      "interests": "архитектура | история",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q020",
+      "metric": "NDCG@10",
+      "E2": 0.21845260276525852,
+      "E3": 0.8183059588585003,
+      "delta_E3_minus_E2": 0.5998533560932418,
+      "interests": "архитектура | история",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q021",
+      "metric": "NDCG@10",
+      "E2": 0.19696932055129196,
+      "E3": 0.24612964363306086,
+      "delta_E3_minus_E2": 0.0491603230817689,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q022",
+      "metric": "NDCG@10",
+      "E2": 0.029756237972904543,
+      "E3": 0.19061182702083274,
+      "delta_E3_minus_E2": 0.16085558904792818,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q023",
+      "metric": "NDCG@10",
+      "E2": 0.13985110122244238,
+      "E3": 0.11893130815545673,
+      "delta_E3_minus_E2": -0.020919793066985645,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q024",
+      "metric": "NDCG@10",
+      "E2": 0.011199752711239335,
+      "E3": 0.24051203298122828,
+      "delta_E3_minus_E2": 0.22931228026998896,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q025",
+      "metric": "NDCG@10",
+      "E2": 0.13731193523430513,
+      "E3": 0.22104141863007623,
+      "delta_E3_minus_E2": 0.0837294833957711,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q026",
+      "metric": "NDCG@10",
+      "E2": 0.4317854139357493,
+      "E3": 0.15656400534295778,
+      "delta_E3_minus_E2": -0.27522140859279154,
+      "interests": "театр | искусство",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q027",
+      "metric": "NDCG@10",
+      "E2": 0.19623091963217462,
+      "E3": 0.23718864212931146,
+      "delta_E3_minus_E2": 0.040957722497136834,
+      "interests": "театр | искусство",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q029",
+      "metric": "NDCG@10",
+      "E2": 0.5798333193893147,
+      "E3": 0.5472602320095088,
+      "delta_E3_minus_E2": -0.03257308737980591,
+      "interests": "театр | искусство",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q030",
+      "metric": "NDCG@10",
+      "E2": 0.6603534920777665,
+      "E3": 0.4977852470497302,
+      "delta_E3_minus_E2": -0.1625682450280363,
+      "interests": "театр | искусство",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q031",
+      "metric": "NDCG@10",
+      "E2": 0.5313894182920982,
+      "E3": 0.6172215139697831,
+      "delta_E3_minus_E2": 0.0858320956776849,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q032",
+      "metric": "NDCG@10",
+      "E2": 0.3059174522460348,
+      "E3": 0.8025767791297065,
+      "delta_E3_minus_E2": 0.4966593268836717,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q033",
+      "metric": "NDCG@10",
+      "E2": 0.3475106987151338,
+      "E3": 0.808681630660337,
+      "delta_E3_minus_E2": 0.46117093194520326,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q034",
+      "metric": "NDCG@10",
+      "E2": 0.5156132611574625,
+      "E3": 0.7254403819214041,
+      "delta_E3_minus_E2": 0.2098271207639416,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q035",
+      "metric": "NDCG@10",
+      "E2": 0.39772270531903303,
+      "E3": 0.7330837401143174,
+      "delta_E3_minus_E2": 0.3353610347952844,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q036",
+      "metric": "NDCG@10",
+      "E2": 0.13168733266248106,
+      "E3": 0.2978489853251936,
+      "delta_E3_minus_E2": 0.16616165266271254,
+      "interests": "музеи | парки",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q037",
+      "metric": "NDCG@10",
+      "E2": 0.1565453968446233,
+      "E3": 0.3307221785066909,
+      "delta_E3_minus_E2": 0.1741767816620676,
+      "interests": "музеи | парки",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q038",
+      "metric": "NDCG@10",
+      "E2": 0.3129834921469008,
+      "E3": 0.27478743062936606,
+      "delta_E3_minus_E2": -0.03819606151753474,
+      "interests": "музеи | парки",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q040",
+      "metric": "NDCG@10",
+      "E2": 0.4961963088696811,
+      "E3": 0.3628648178295779,
+      "delta_E3_minus_E2": -0.13333149104010317,
+      "interests": "музеи | парки",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q004",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 0.8,
+      "delta_E3_minus_E2": 0.0,
+      "interests": "музеи | история",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q005",
+      "metric": "Precision@5",
+      "E2": 1.0,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.0,
+      "interests": "музеи | история",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q010",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.6000000000000001,
+      "interests": "современное искусство | галереи",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q011",
+      "metric": "Precision@5",
+      "E2": 0.4,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.2,
+      "interests": "парки | прогулки",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q012",
+      "metric": "Precision@5",
+      "E2": 0.0,
+      "E3": 0.2,
+      "delta_E3_minus_E2": 0.2,
+      "interests": "парки | прогулки",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q013",
+      "metric": "Precision@5",
+      "E2": 0.2,
+      "E3": 0.2,
+      "delta_E3_minus_E2": 0.0,
+      "interests": "парки | прогулки",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q014",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.39999999999999997,
+      "interests": "парки | прогулки",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q017",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.4,
+      "interests": "архитектура | история",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q019",
+      "metric": "Precision@5",
+      "E2": 0.2,
+      "E3": 0.6,
+      "delta_E3_minus_E2": 0.39999999999999997,
+      "interests": "архитектура | история",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q020",
+      "metric": "Precision@5",
+      "E2": 0.4,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.6,
+      "interests": "архитектура | история",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q021",
+      "metric": "Precision@5",
+      "E2": 0.0,
+      "E3": 0.2,
+      "delta_E3_minus_E2": 0.2,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q022",
+      "metric": "Precision@5",
+      "E2": 0.0,
+      "E3": 0.2,
+      "delta_E3_minus_E2": 0.2,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q023",
+      "metric": "Precision@5",
+      "E2": 0.0,
+      "E3": 0.4,
+      "delta_E3_minus_E2": 0.4,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q024",
+      "metric": "Precision@5",
+      "E2": 0.0,
+      "E3": 0.4,
+      "delta_E3_minus_E2": 0.4,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q025",
+      "metric": "Precision@5",
+      "E2": 0.2,
+      "E3": 0.4,
+      "delta_E3_minus_E2": 0.2,
+      "interests": "смотровые площадки | виды",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q026",
+      "metric": "Precision@5",
+      "E2": 0.2,
+      "E3": 0.0,
+      "delta_E3_minus_E2": -0.2,
+      "interests": "театр | искусство",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q027",
+      "metric": "Precision@5",
+      "E2": 0.0,
+      "E3": 0.0,
+      "delta_E3_minus_E2": 0.0,
+      "interests": "театр | искусство",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q029",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 0.6,
+      "delta_E3_minus_E2": -0.20000000000000007,
+      "interests": "театр | искусство",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q030",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 0.4,
+      "delta_E3_minus_E2": -0.4,
+      "interests": "театр | искусство",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q031",
+      "metric": "Precision@5",
+      "E2": 1.0,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.0,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q032",
+      "metric": "Precision@5",
+      "E2": 0.4,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.6,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q033",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.19999999999999996,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q034",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.19999999999999996,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q035",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.4,
+      "interests": "рынки | достопримечательности",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q036",
+      "metric": "Precision@5",
+      "E2": 0.2,
+      "E3": 0.2,
+      "delta_E3_minus_E2": 0.0,
+      "interests": "музеи | парки",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "dev",
+      "query_id": "q037",
+      "metric": "Precision@5",
+      "E2": 0.2,
+      "E3": 0.4,
+      "delta_E3_minus_E2": 0.2,
+      "interests": "музеи | парки",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "dev",
+      "query_id": "q038",
+      "metric": "Precision@5",
+      "E2": 0.4,
+      "E3": 0.0,
+      "delta_E3_minus_E2": -0.4,
+      "interests": "музеи | парки",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "dev",
+      "query_id": "q040",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.39999999999999997,
+      "interests": "музеи | парки",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "test",
+      "query_id": "q001",
+      "metric": "NDCG@10",
+      "E2": 0.4916829754549487,
+      "E3": 0.6148053473511002,
+      "delta_E3_minus_E2": 0.12312237189615144,
+      "interests": "музеи | история",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q002",
+      "metric": "NDCG@10",
+      "E2": 0.5268438718726134,
+      "E3": 0.7905681540053672,
+      "delta_E3_minus_E2": 0.2637242821327538,
+      "interests": "музеи | история",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "test",
+      "query_id": "q003",
+      "metric": "NDCG@10",
+      "E2": 0.5828973943726021,
+      "E3": 0.6436717526291011,
+      "delta_E3_minus_E2": 0.06077435825649902,
+      "interests": "музеи | история",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q006",
+      "metric": "NDCG@10",
+      "E2": 0.7965430102238316,
+      "E3": 0.1869683704147497,
+      "delta_E3_minus_E2": -0.6095746398090819,
+      "interests": "современное искусство | галереи",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q007",
+      "metric": "NDCG@10",
+      "E2": 0.4917327601349587,
+      "E3": 0.24490129077636472,
+      "delta_E3_minus_E2": -0.24683146935859399,
+      "interests": "современное искусство | галереи",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "test",
+      "query_id": "q008",
+      "metric": "NDCG@10",
+      "E2": 0.8004060326313635,
+      "E3": 0.32317517015712593,
+      "delta_E3_minus_E2": -0.4772308624742375,
+      "interests": "современное искусство | галереи",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q009",
+      "metric": "NDCG@10",
+      "E2": 0.7761296099318326,
+      "E3": 0.2690381313944931,
+      "delta_E3_minus_E2": -0.5070914785373395,
+      "interests": "современное искусство | галереи",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q015",
+      "metric": "NDCG@10",
+      "E2": 0.42106822935463206,
+      "E3": 0.28371255449703187,
+      "delta_E3_minus_E2": -0.1373556748576002,
+      "interests": "парки | прогулки",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "test",
+      "query_id": "q016",
+      "metric": "NDCG@10",
+      "E2": 0.2451777451288249,
+      "E3": 0.3290539094335373,
+      "delta_E3_minus_E2": 0.0838761643047124,
+      "interests": "архитектура | история",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q018",
+      "metric": "NDCG@10",
+      "E2": 0.2308642353503644,
+      "E3": 0.7242044070836982,
+      "delta_E3_minus_E2": 0.4933401717333338,
+      "interests": "архитектура | история",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q028",
+      "metric": "NDCG@10",
+      "E2": 0.4661728462509462,
+      "E3": 0.5612553272384462,
+      "delta_E3_minus_E2": 0.0950824809875,
+      "interests": "театр | искусство",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q039",
+      "metric": "NDCG@10",
+      "E2": 0.347067553047083,
+      "E3": 0.3668231123847102,
+      "delta_E3_minus_E2": 0.019755559337627238,
+      "interests": "музеи | парки",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q001",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.8,
+      "delta_E3_minus_E2": 0.20000000000000007,
+      "interests": "музеи | история",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q002",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 1.0,
+      "delta_E3_minus_E2": 0.4,
+      "interests": "музеи | история",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "test",
+      "query_id": "q003",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.8,
+      "delta_E3_minus_E2": 0.20000000000000007,
+      "interests": "музеи | история",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q006",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.39999999999999997,
+      "interests": "современное искусство | галереи",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q007",
+      "metric": "Precision@5",
+      "E2": 0.4,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.2,
+      "interests": "современное искусство | галереи",
+      "budget_level": "1",
+      "pace": "balanced"
+    },
+    {
+      "split": "test",
+      "query_id": "q008",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.6000000000000001,
+      "interests": "современное искусство | галереи",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q009",
+      "metric": "Precision@5",
+      "E2": 0.8,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.6000000000000001,
+      "interests": "современное искусство | галереи",
+      "budget_level": "3",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q015",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.39999999999999997,
+      "interests": "парки | прогулки",
+      "budget_level": "4",
+      "pace": "balanced"
+    },
+    {
+      "split": "test",
+      "query_id": "q016",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.2,
+      "delta_E3_minus_E2": -0.39999999999999997,
+      "interests": "архитектура | история",
+      "budget_level": "0",
+      "pace": "relaxed"
+    },
+    {
+      "split": "test",
+      "query_id": "q018",
+      "metric": "Precision@5",
+      "E2": 0.2,
+      "E3": 0.8,
+      "delta_E3_minus_E2": 0.6000000000000001,
+      "interests": "архитектура | история",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q028",
+      "metric": "Precision@5",
+      "E2": 0.4,
+      "E3": 0.6,
+      "delta_E3_minus_E2": 0.19999999999999996,
+      "interests": "театр | искусство",
+      "budget_level": "2",
+      "pace": "active"
+    },
+    {
+      "split": "test",
+      "query_id": "q039",
+      "metric": "Precision@5",
+      "E2": 0.6,
+      "E3": 0.4,
+      "delta_E3_minus_E2": -0.19999999999999996,
+      "interests": "музеи | парки",
+      "budget_level": "3",
+      "pace": "relaxed"
+    }
+  ],
+  "annotations": {
+    "raw_rows": 2448,
+    "unique_pairs": 2040,
+    "annotator_ids": [
+      "ann_01",
+      "ann_02",
+      "ann_05",
+      "ann_06",
+      "ann_2310",
+      "ann_2310_2",
+      "ann_2410_1",
+      "ann_2410_2",
+      "ann_777"
+    ],
+    "rows_per_annotator": {
+      "ann_01": 1441,
+      "ann_02": 289,
+      "ann_05": 523,
+      "ann_06": 104,
+      "ann_2310": 51,
+      "ann_2310_2": 11,
+      "ann_2410_1": 24,
+      "ann_2410_2": 4,
+      "ann_777": 1
+    },
+    "raw_grade_distribution": {
+      "0": 857,
+      "1": 375,
+      "2": 531,
+      "3": 685
+    },
+    "repeated_pairs_distinct_annotator_ids": 408,
+    "repeated_fraction": 0.2,
+    "max_ratings_per_pair": 2,
+    "duplicate_pair_annotator_rows": 0,
+    "disagreement_pairs": 77,
+    "exact_agreement_on_repeated_pairs": 0.8112745098039216,
+    "mean_absolute_grade_difference_on_repeated_pairs": 0.20098039215686275,
+    "grade_difference_distribution_on_repeated_pairs": {
+      "0": 331,
+      "1": 72,
+      "2": 5
+    },
+    "adjudication_rows": 77,
+    "duplicate_adjudication_pairs": 0,
+    "unresolved_conflict_pairs": [],
+    "adjudications_outside_conflicts": [],
+    "adjudicator_also_original_annotator_pairs": 52,
+    "unknown_profile_rows": 0,
+    "unknown_poi_rows": 0,
+    "by_profile": {
+      "q001": {
+        "unique_pairs": 41,
+        "repeated_pairs": 3,
+        "disagreement_pairs": 1
+      },
+      "q002": {
+        "unique_pairs": 43,
+        "repeated_pairs": 8,
+        "disagreement_pairs": 2
+      },
+      "q003": {
+        "unique_pairs": 41,
+        "repeated_pairs": 9,
+        "disagreement_pairs": 2
+      },
+      "q004": {
+        "unique_pairs": 43,
+        "repeated_pairs": 8,
+        "disagreement_pairs": 3
+      },
+      "q005": {
+        "unique_pairs": 40,
+        "repeated_pairs": 9,
+        "disagreement_pairs": 3
+      },
+      "q006": {
+        "unique_pairs": 55,
+        "repeated_pairs": 15,
+        "disagreement_pairs": 4
+      },
+      "q007": {
+        "unique_pairs": 58,
+        "repeated_pairs": 8,
+        "disagreement_pairs": 3
+      },
+      "q008": {
+        "unique_pairs": 55,
+        "repeated_pairs": 9,
+        "disagreement_pairs": 2
+      },
+      "q009": {
+        "unique_pairs": 56,
+        "repeated_pairs": 11,
+        "disagreement_pairs": 2
+      },
+      "q010": {
+        "unique_pairs": 53,
+        "repeated_pairs": 16,
+        "disagreement_pairs": 2
+      },
+      "q011": {
+        "unique_pairs": 54,
+        "repeated_pairs": 11,
+        "disagreement_pairs": 0
+      },
+      "q012": {
+        "unique_pairs": 61,
+        "repeated_pairs": 10,
+        "disagreement_pairs": 0
+      },
+      "q013": {
+        "unique_pairs": 54,
+        "repeated_pairs": 8,
+        "disagreement_pairs": 2
+      },
+      "q014": {
+        "unique_pairs": 55,
+        "repeated_pairs": 10,
+        "disagreement_pairs": 1
+      },
+      "q015": {
+        "unique_pairs": 54,
+        "repeated_pairs": 7,
+        "disagreement_pairs": 1
+      },
+      "q016": {
+        "unique_pairs": 42,
+        "repeated_pairs": 15,
+        "disagreement_pairs": 4
+      },
+      "q017": {
+        "unique_pairs": 46,
+        "repeated_pairs": 10,
+        "disagreement_pairs": 3
+      },
+      "q018": {
+        "unique_pairs": 41,
+        "repeated_pairs": 8,
+        "disagreement_pairs": 1
+      },
+      "q019": {
+        "unique_pairs": 41,
+        "repeated_pairs": 9,
+        "disagreement_pairs": 1
+      },
+      "q020": {
+        "unique_pairs": 42,
+        "repeated_pairs": 9,
+        "disagreement_pairs": 2
+      },
+      "q021": {
+        "unique_pairs": 56,
+        "repeated_pairs": 12,
+        "disagreement_pairs": 1
+      },
+      "q022": {
+        "unique_pairs": 58,
+        "repeated_pairs": 15,
+        "disagreement_pairs": 3
+      },
+      "q023": {
+        "unique_pairs": 51,
+        "repeated_pairs": 8,
+        "disagreement_pairs": 3
+      },
+      "q024": {
+        "unique_pairs": 54,
+        "repeated_pairs": 17,
+        "disagreement_pairs": 0
+      },
+      "q025": {
+        "unique_pairs": 53,
+        "repeated_pairs": 7,
+        "disagreement_pairs": 0
+      },
+      "q026": {
+        "unique_pairs": 56,
+        "repeated_pairs": 14,
+        "disagreement_pairs": 4
+      },
+      "q027": {
+        "unique_pairs": 63,
+        "repeated_pairs": 13,
+        "disagreement_pairs": 5
+      },
+      "q028": {
+        "unique_pairs": 50,
+        "repeated_pairs": 9,
+        "disagreement_pairs": 0
+      },
+      "q029": {
+        "unique_pairs": 51,
+        "repeated_pairs": 10,
+        "disagreement_pairs": 0
+      },
+      "q030": {
+        "unique_pairs": 49,
+        "repeated_pairs": 10,
+        "disagreement_pairs": 0
+      },
+      "q031": {
+        "unique_pairs": 53,
+        "repeated_pairs": 11,
+        "disagreement_pairs": 2
+      },
+      "q032": {
+        "unique_pairs": 56,
+        "repeated_pairs": 12,
+        "disagreement_pairs": 3
+      },
+      "q033": {
+        "unique_pairs": 48,
+        "repeated_pairs": 3,
+        "disagreement_pairs": 0
+      },
+      "q034": {
+        "unique_pairs": 52,
+        "repeated_pairs": 10,
+        "disagreement_pairs": 1
+      },
+      "q035": {
+        "unique_pairs": 49,
+        "repeated_pairs": 9,
+        "disagreement_pairs": 0
+      },
+      "q036": {
+        "unique_pairs": 56,
+        "repeated_pairs": 12,
+        "disagreement_pairs": 5
+      },
+      "q037": {
+        "unique_pairs": 55,
+        "repeated_pairs": 11,
+        "disagreement_pairs": 4
+      },
+      "q038": {
+        "unique_pairs": 52,
+        "repeated_pairs": 14,
+        "disagreement_pairs": 3
+      },
+      "q039": {
+        "unique_pairs": 51,
+        "repeated_pairs": 10,
+        "disagreement_pairs": 2
+      },
+      "q040": {
+        "unique_pairs": 52,
+        "repeated_pairs": 8,
+        "disagreement_pairs": 2
+      }
+    },
+    "limitations": [
+      "Anonymous IDs alone cannot verify separate people, blinding or annotation chronology.",
+      "Agreement describes the repeated subset, not all pairs; selection may be nonrandom.",
+      "Adjudication is stored separately; this analysis never replaces raw ratings."
+    ]
+  },
+  "catalog": {
+    "poi_count": 5689,
+    "blank_fields": {
+      "poi_id": 0,
+      "source_record_ids": 0,
+      "source_count": 0,
+      "city": 0,
+      "name": 0,
+      "description": 0,
+      "category": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "opening_hours": 0,
+      "website": 4783,
+      "wheelchair": 5540,
+      "fee": 0,
+      "operator": 5454,
+      "wikidata_id": 4734,
+      "wikipedia_osm": 5035,
+      "wikipedia_ru_title": 4898,
+      "wikipedia_en_title": 5457,
+      "wikidata_image": 4867,
+      "wikidata_commons_category": 4977,
+      "price_level": 0,
+      "rating": 5689,
+      "freshness_score": 0,
+      "visit_duration_min": 0,
+      "visit_duration_source": 0,
+      "popularity_proxy": 0,
+      "popularity_source": 0,
+      "fetched_at": 0,
+      "osm_timestamp": 0,
+      "wikidata_lastrevid": 4734,
+      "wikidata_sitelinks": 4734,
+      "tags": 0,
+      "normalized_name": 0,
+      "completeness_score": 0
+    },
+    "category_counts": {
+      "art": 1083,
+      "attraction": 505,
+      "history": 2788,
+      "market": 129,
+      "museum": 366,
+      "park": 533,
+      "theatre": 255,
+      "viewpoint": 30
+    },
+    "estimated_fields_from_tags": {
+      "fee": 5589,
+      "opening_hours": 4423,
+      "price_level": 5668
+    },
+    "derived_fields_from_tags": {
+      "description": 4676,
+      "freshness_score": 5689,
+      "normalized_name": 1,
+      "opening_hours": 760
+    },
+    "numeric_fields": {
+      "price_level": {
+        "nonmissing": 5689,
+        "unique_values": 3,
+        "zero_count": 4325,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 2.0
+      },
+      "freshness_score": {
+        "nonmissing": 5689,
+        "unique_values": 2059,
+        "zero_count": 5,
+        "min": 0.0,
+        "median": 0.081281,
+        "max": 0.920252
+      },
+      "popularity_proxy": {
+        "nonmissing": 5689,
+        "unique_values": 61,
+        "zero_count": 4896,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0
+      },
+      "visit_duration_min": {
+        "nonmissing": 5689,
+        "unique_values": 6,
+        "zero_count": 0,
+        "min": 30.0,
+        "median": 60.0,
+        "max": 150.0
+      }
+    },
+    "visit_duration_sources": {
+      "category_heuristic_v1": 5689
+    },
+    "popularity_sources": {
+      "wikidata_sitelinks_log1p": 5689
+    },
+    "limitations": [
+      "Filled or tagged fields do not establish current prices, opening hours or real popularity.",
+      "Tags are self-reported provenance; external source correctness was not reverified.",
+      "No saved ranked POI IDs or feature breakdowns in per_query: no causal feature attribution."
+    ]
+  },
+  "archived_dataset_validation": {
+    "poi_csv_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+    "count": 5689,
+    "category_counts": {
+      "art": 1083,
+      "attraction": 505,
+      "history": 2788,
+      "market": 129,
+      "museum": 366,
+      "park": 533,
+      "theatre": 255,
+      "viewpoint": 30
+    },
+    "without_description": 0,
+    "without_opening_hours": 0,
+    "without_complete_coordinates": 0,
+    "partial_coordinates": [],
+    "expected_bbox": [
+      36.7,
+      55.1,
+      38.1,
+      56.1
+    ],
+    "outside_expected_bbox": [],
+    "old_ingestion_manifest_matches": false,
+    "passed_preflight": true,
+    "limitations": "Schema/geographic consistency only; this is not a refreshed ingestion quality or provenance report"
+  },
+  "archived_coverage": {
+    "dataset_version": "v1",
+    "split": "all",
+    "ranker_config": "configs/ranker.tuned.yaml",
+    "ranker_config_sha256": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+    "profiles_checked": 40,
+    "unique_judged_pairs": 2040,
+    "unjudged_top10_pairs": 0,
+    "missing_pairs": []
+  },
+  "limitations": [
+    "Post-hoc intervals do not preregister v1 or select a production winner.",
+    "12 synthetic test profiles; template-related profiles may violate independent sampling.",
+    "Percentile bootstrap is descriptive conditional on this sample, not a population guarantee.",
+    "No adjustment for exploratory subgroups or model/weight search on dev.",
+    "Earlier initial dev report used different labels; use controls for candidate-minus-initial.",
+    "Archived latency is not a new benchmark or end-to-end user planning time."
+  ]
+}

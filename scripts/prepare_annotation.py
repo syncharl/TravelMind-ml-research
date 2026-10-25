@@ -47,8 +47,8 @@ def create_profiles(directory):
                     free_text=text + " " + extra,
                 )
             )
-    with (directory / "profiles.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+    with (directory / "profiles.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     ids = [r["query_id"] for r in rows]
@@ -56,7 +56,7 @@ def create_profiles(directory):
     write_json(directory / "split.json", {"seed": 42, "dev": sorted(ids[:28]), "test": sorted(ids[28:])})
     path = directory / "judgements.csv"
     if not path.exists():
-        path.write_text("query_id,poi_id,relevance,annotator_id\n")
+        path.write_text("query_id,poi_id,relevance,annotator_id\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -98,14 +98,16 @@ def main():
     tasks += [dict(records[i], task_id=str(i) + "b", assignment="secondary") for i in sorted(repeat)]
     output = Path("data/annotation")
     output.mkdir(parents=True, exist_ok=True)
-    with (output / "tasks.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["query_id", "poi_id", "assignment", "relevance", "annotator_id"])
+    with (output / "tasks.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(
+            f,
+            fieldnames=["query_id", "poi_id", "assignment", "relevance", "annotator_id"],
+            lineterminator="\n",
+        )
         w.writeheader()
         w.writerows({k: t.get(k, "") for k in w.fieldnames} for t in tasks)
     data = json.dumps(tasks, ensure_ascii=False).replace("<", "\\u003c")
-    template = Path("docs/research/annotation-template.html").read_text(
-        encoding="utf-8"
-    )
+    template = Path("docs/research/annotation-template.html").read_text(encoding="utf-8")
     fingerprint = hashlib.sha256(data.encode()).hexdigest()[:16]
     (output / "annotation.html").write_text(
         template.replace("__TASK_DATA__", data).replace("__DATA_KEY__", fingerprint), encoding="utf-8"

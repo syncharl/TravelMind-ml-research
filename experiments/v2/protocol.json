@@ -1,0 +1,59 @@
+{
+  "schema_version": "travelmind-experiment-protocol-1",
+  "experiment_version": "v2",
+  "prepared_on": "2026-10-24",
+  "status": "awaiting_independent_profiles_and_blind_labels",
+  "registered_publicly": false,
+  "results_available": false,
+  "population": "New independent Moscow day-trip profiles; one task per consenting participant",
+  "target_profiles": 120,
+  "target_dev_profiles": 60,
+  "target_test_profiles": 60,
+  "sample_size_basis": "Feasibility target; not a power guarantee; change only before test access with a new protocol version",
+  "split_seed": 42,
+  "split_unit": "participant_and_shared_profile_origin_group",
+  "reuse_v1_profiles": false,
+  "reuse_v1_test_labels": false,
+  "variants": ["E0", "E1", "E2", "E3"],
+  "dev_only_ablations": ["E3_without_budget", "E3_without_popularity", "E3_without_freshness"],
+  "annotation": {
+    "grades": [0, 1, 2, 3],
+    "positive_threshold": 2,
+    "pool_top_k": 10,
+    "minimum_pairs_per_profile": 25,
+    "minimum_independent_double_label_fraction": 0.2,
+    "independent_third_adjudicator": true,
+    "blind_fields": ["model", "score", "rank", "split", "previous_labels"],
+    "unjudged_top_k_policy": "stop_and_collect_blind_labels"
+  },
+  "selection": {
+    "split": "dev",
+    "metric": "NDCG@10",
+    "minimum_gain_for_complexity": 0.03,
+    "complexity_order": ["E0", "E1", "E2", "E3"],
+    "rule": "Choose first model with best_dev_score - model_score < 0.03; exactly 0.03 permits complexity",
+    "e3_must_beat": ["E0", "E1", "E2"],
+    "test_action": "confirm_or_reject_frozen_model_without_selecting_another"
+  },
+  "uncertainty": {
+    "unit": "participant",
+    "method": "paired_percentile_bootstrap",
+    "seed": 42,
+    "resamples": 20000,
+    "primary_hypothesis": "E3 improves NDCG@10 over every simpler baseline",
+    "primary_contrasts": ["E3-E0", "E3-E1", "E3-E2"],
+    "one_sided_family_alpha": 0.05,
+    "correction": "Bonferroni over three primary contrasts",
+    "lower_quantile_per_primary_contrast": 0.016666666666666666,
+    "secondary_metrics": ["Precision@5", "latency_p50_ms", "latency_p95_ms"],
+    "subgroups": "exploratory_only"
+  },
+  "required_before_test": [
+    "Real independent profiles and consent/provenance records",
+    "New immutable grouped split with documented stratum counts",
+    "Blind human labels, repeat sample and resolved conflicts",
+    "Complete top-10 coverage for final candidates",
+    "Frozen data, configurations, dev selection and protocol hash",
+    "No v1 test reuse or test-based model replacement"
+  ]
+}

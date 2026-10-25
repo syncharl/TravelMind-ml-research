@@ -1,4 +1,33 @@
 import numpy as np
+import pytest
+
+
+@pytest.mark.parametrize("variant", ["E0", "E1"])
+def test_rules_need_neither_embedder_nor_embeddings(runtime, profile, variant):
+    class ForbiddenEmbedder:
+        def encode_queries(self, texts):
+            raise AssertionError("A non-semantic baseline must not encode queries")
+
+    class ForbiddenEmbeddings:
+        def __getattribute__(self, name):
+            raise AssertionError("A non-semantic baseline must not inspect embeddings")
+
+    ranker = runtime.ranker
+    ranker.embedder = ForbiddenEmbedder()
+    expected = ranker.recommend(profile, runtime.pois, variant=variant)
+    assert expected
+    assert all(result.breakdown.semantic == 0 for result in expected)
+    assert expected == ranker.recommend(
+        profile, runtime.pois, poi_embeddings=ForbiddenEmbeddings(), variant=variant
+    )
+    for result in expected:
+        features = result.breakdown.model_dump()
+        score = (
+            features["popularity"]
+            if variant == "E0"
+            else sum(ranker.rules_weights[name] * features[name] for name in ranker.rules_weights)
+        )
+        assert result.score == pytest.approx(score)
 
 
 def test_popularity_not_rating(runtime, profile):

@@ -7,7 +7,7 @@ from travelmind_ml.artifacts import sha256
 def restore(directory, destination, verify_only=False):
     directory = Path(directory)
     destination = Path(destination).resolve()
-    for line in (directory / "SHA256SUMS").read_text().splitlines():
+    for line in (directory / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         expected, name = line.split(maxsplit=1)
         if Path(name).name != name:
             raise ValueError("Invalid artifact filename")

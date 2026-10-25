@@ -19,7 +19,7 @@ def wikidata_snapshot(qids, config, cache, offline):
     if offline:
         if not cache.exists():
             raise FileNotFoundError(f"Не найден обязательный Wikidata cache: {cache}")
-        payload = json.loads(cache.read_text())
+        payload = json.loads(cache.read_text(encoding="utf-8"))
         if set(qids) - set(payload["requested_ids"]):
             raise ValueError("Wikidata cache не покрывает текущий OSM snapshot")
         return payload

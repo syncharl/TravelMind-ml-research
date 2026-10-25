@@ -1,0 +1,135 @@
+{
+  "experiment": "v1",
+  "source_commit": "a080e71df085808171b80dbdd35256b35fc53ab1",
+  "method": "extracted from saved JSON; no model execution or hold-out reuse",
+  "runs": {
+    "dev": {
+      "source": "reports/experiments/v1/exp_8a0916fa39a3.json",
+      "source_sha256": "42424f762830a37d44ba3e531b4f5e7d0c1859dd5fe50e595343b1340ed52b24",
+      "experiment_id": "exp_8a0916fa39a3",
+      "split": "dev",
+      "summary": {
+        "E0": {
+          "Precision@5": 0.2642857142857143,
+          "NDCG@10": 0.1962703902683125,
+          "latency_p50_ms": 1399.9219500692561,
+          "latency_p95_ms": 1577.3753201472573
+        },
+        "E1": {
+          "Precision@5": 0.2642857142857143,
+          "NDCG@10": 0.16466996634628708,
+          "latency_p50_ms": 1373.271799995564,
+          "latency_p95_ms": 1577.9247649828903
+        },
+        "E2": {
+          "Precision@5": 0.42857142857142855,
+          "NDCG@10": 0.33356013811442414,
+          "latency_p50_ms": 1351.7937500728294,
+          "latency_p95_ms": 1577.9014250962064
+        },
+        "E3": {
+          "Precision@5": 0.4928571428571428,
+          "NDCG@10": 0.44681700346503594,
+          "latency_p50_ms": 1351.8076500622556,
+          "latency_p95_ms": 1679.1435300139708
+        }
+      }
+    },
+    "test": {
+      "source": "reports/experiments/v1/exp_f7dc9eff9576.json",
+      "source_sha256": "26b457e01d41aaf3f0e4e6d55385e416075eb3cd232b4048c942e0d729325a99",
+      "experiment_id": "exp_f7dc9eff9576",
+      "split": "test",
+      "summary": {
+        "E0": {
+          "Precision@5": 0.3166666666666667,
+          "NDCG@10": 0.20827388308533487,
+          "latency_p50_ms": 1461.3250499824062,
+          "latency_p95_ms": 1731.3661249238066
+        },
+        "E1": {
+          "Precision@5": 0.3333333333333333,
+          "NDCG@10": 0.20139817834550508,
+          "latency_p50_ms": 1382.8272999962792,
+          "latency_p95_ms": 1634.9222050397655
+        },
+        "E2": {
+          "Precision@5": 0.5666666666666667,
+          "NDCG@10": 0.5147155219795001,
+          "latency_p50_ms": 1390.667450032197,
+          "latency_p95_ms": 1607.232495059725
+        },
+        "E3": {
+          "Precision@5": 0.4666666666666666,
+          "NDCG@10": 0.4448481272804772,
+          "latency_p50_ms": 1427.7590500423685,
+          "latency_p95_ms": 1660.174855031073
+        }
+      }
+    },
+    "baseline_control": {
+      "source": "reports/experiments/v1/baseline_control/exp_a8b3600b8e5a.json",
+      "source_sha256": "b4e07d70086e753b968de21f5e1828e533a7837c1b8a9af262a217e6948822a3",
+      "experiment_id": "exp_a8b3600b8e5a",
+      "split": "dev",
+      "summary": {
+        "E0": {
+          "Precision@5": 0.2642857142857143,
+          "NDCG@10": 0.1962703902683125,
+          "latency_p50_ms": 1396.5627499856055,
+          "latency_p95_ms": 1618.9373300177976
+        },
+        "E1": {
+          "Precision@5": 0.2642857142857143,
+          "NDCG@10": 0.16466996634628708,
+          "latency_p50_ms": 1371.274899924174,
+          "latency_p95_ms": 1621.3528249645606
+        },
+        "E2": {
+          "Precision@5": 0.42857142857142855,
+          "NDCG@10": 0.33356013811442414,
+          "latency_p50_ms": 1380.0882500363514,
+          "latency_p95_ms": 1641.6490898816844
+        },
+        "E3": {
+          "Precision@5": 0.457142857142857,
+          "NDCG@10": 0.3402152524225972,
+          "latency_p50_ms": 1368.3794998796657,
+          "latency_p95_ms": 1642.915260151494
+        }
+      }
+    },
+    "candidate_control": {
+      "source": "reports/experiments/v1/candidate_control/exp_13c9f942e89d.json",
+      "source_sha256": "62d013b03d32708ab830a0440f6d0ea3886706b52e513caff8eaf6be033d2287",
+      "experiment_id": "exp_13c9f942e89d",
+      "split": "dev",
+      "summary": {
+        "E0": {
+          "Precision@5": 0.2642857142857143,
+          "NDCG@10": 0.1962703902683125,
+          "latency_p50_ms": 1425.1190001377836,
+          "latency_p95_ms": 1732.002264994662
+        },
+        "E1": {
+          "Precision@5": 0.2642857142857143,
+          "NDCG@10": 0.16466996634628708,
+          "latency_p50_ms": 1397.9837499791756,
+          "latency_p95_ms": 1716.1113000358455
+        },
+        "E2": {
+          "Precision@5": 0.42857142857142855,
+          "NDCG@10": 0.33356013811442414,
+          "latency_p50_ms": 1383.1076001515612,
+          "latency_p95_ms": 1847.75055500213
+        },
+        "E3": {
+          "Precision@5": 0.4928571428571428,
+          "NDCG@10": 0.44681700346503594,
+          "latency_p50_ms": 1439.11464989651,
+          "latency_p95_ms": 1770.2374199521726
+        }
+      }
+    }
+  }
+}

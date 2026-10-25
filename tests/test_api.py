@@ -20,7 +20,7 @@ def test_e2e_recommend_events_persistence(runtime, profile, tmp_path):
         data = response.json()
         item = data["items"][0]
         assert item["rank"] == 1 and isinstance(item["score"], float)
-        assert data["validation_status"] == "awaiting_human_labels"
+        assert data["validation_status"] == runtime.ranker.config["validation_status"]
         event = dict(
             event_id="evt_1",
             event_type="add_to_route",

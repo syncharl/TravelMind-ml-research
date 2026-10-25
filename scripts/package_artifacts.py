@@ -36,14 +36,16 @@ def main():
         rows.append(
             {"filename": name, "sha256": sha256(output / name), "size_bytes": (output / name).stat().st_size}
         )
-    (output / "SHA256SUMS").write_text("".join(r["sha256"] + "  " + r["filename"] + "\n" for r in rows))
+    (output / "SHA256SUMS").write_text(
+        "".join(r["sha256"] + "  " + r["filename"] + "\n" for r in rows), encoding="utf-8"
+    )
     write_json(
         "reports/artifact_manifest.json",
         {
             "release_tag": "prototype-data-2026-09-17",
             "artifacts": rows,
-            "dataset": json.loads(Path("data/final/manifest.json").read_text()),
-            "embedding": json.loads(Path("data/embeddings/manifest.json").read_text()),
+            "dataset": json.loads(Path("data/final/manifest.json").read_text(encoding="utf-8")),
+            "embedding": json.loads(Path("data/embeddings/manifest.json").read_text(encoding="utf-8")),
         },
     )
     print(rows)

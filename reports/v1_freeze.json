@@ -1,0 +1,13 @@
+{
+  "fingerprint": {
+    "data\\benchmarks\\v1\\pois.csv": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+    "data\\benchmarks\\v1\\profiles.csv": "ea3a46d15594bd42957d10e0bd03ceaa216278a6754fbac97a94116737d76531",
+    "data\\benchmarks\\v1\\judgements.csv": "b25d247bc0c8985ce8a47372e65e9d6d578e0a67bdaf531a6b1af0007c9b961f",
+    "data\\benchmarks\\v1\\split.json": "45ff0da240bcd38902734a864e27c8572407a0f468e3732e14777cc7c1987765",
+    "configs/ranker.tuned.yaml": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+    "data\\benchmarks\\v1\\embeddings\\manifest.json": "8da54dd8c33ed6d26849317c08b8b13b9a502d8fb3028b82533d3d5a8591459b",
+    "data\\benchmarks\\v1\\taxonomy.yaml": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a",
+    "data\\benchmarks\\v1\\adjudication.csv": "c0a40dcd8520b5d26660526768eaa555ab5266da970893fcf150a480f484feb5"
+  },
+  "status": "frozen_before_test"
+}
