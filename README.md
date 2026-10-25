@@ -24,7 +24,7 @@ uv run ruff format --check src scripts tests
 uv run pytest -q
 ```
 
-Исправления аудита подготовлены в ветке `codex/audit-remediation`; до её публикации они доступны в локальной рабочей папке. Исходный v1 сохранён в `experiment_v1_results`, commit `a080e71df085808171b80dbdd35256b35fc53ab1`.
+Исправления аудита и документация для промежуточной презентации находятся в ветке `audit-remediation` (до объединения с `main`). Исходный v1 сохранён в `experiment_v1_results`, commit `a080e71df085808171b80dbdd35256b35fc53ab1`.
 
 Установка данных и модели, запуск API, запросы PowerShell и Docker: **[инструкция запуска](docs/getting-started.md)**. Тесты используют синтетические данные и тестовый embedder; они не подтверждают качество или latency E5.
 
@@ -43,6 +43,7 @@ uv run pytest -q
 - [Анализ ошибок E2/E3 и разметки](experiments/v1/analysis.md)
 - [Гипотеза](docs/research/hypothesis.md), [обзор литературы](docs/research/literature-review.md), [методика оценки](docs/research/evaluation-methodology.md)
 - [Независимый эксперимент v2](experiments/v2/README.md), [протокол пользовательского пилота](docs/product/pilot-protocol.md)
+- [Готовность к промежуточной презентации НИР 3](docs/research/interim-presentation-readiness.md)
 
 Данные v1 и embeddings хранятся в проверяемых архивах вне Git; в `experiments/v1/manifest.json` записаны SHA256 и исходный commit. Архивы подготовлены локально, публикация GitHub Release ещё не выполнена. Архив можно повторно собрать из сохранённого commit. Не запускайте test v1 повторно и не заменяйте его маркер доступа.
 
