@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.pytest_tmp/
 .env
 .DS_Store
 data/raw/
@@ -20,6 +21,10 @@ artifacts/*
 
 dist/
 
-# Dataset Update snapshots and patch backups
-# data/benchmarks/
+# Immutable experiment payloads live in checksummed archives; metadata lives in experiments/.
+data/benchmarks/
+reports/backups/
+*.bak.*
+data/benchmark/*.checked.csv
+data/benchmark/*.updated.csv
 *.before_snapshot_taxonomy.bak

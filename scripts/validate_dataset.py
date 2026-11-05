@@ -2,6 +2,7 @@
 
 This does not replace provenance, deduplication and ingestion quality gates.
 """
+
 import argparse
 from collections import Counter
 import json
@@ -33,7 +34,9 @@ def main():
     current_sha = sha256(a.pois)
     old_manifest_matches = None
     if Path(a.manifest).exists():
-        old_manifest_matches = json.loads(Path(a.manifest).read_text(encoding="utf-8")).get("sha256") == current_sha
+        old_manifest_matches = (
+            json.loads(Path(a.manifest).read_text(encoding="utf-8")).get("sha256") == current_sha
+        )
     report = {
         "poi_csv_sha256": current_sha,
         "count": len(pois),
@@ -49,7 +52,9 @@ def main():
         "limitations": "Schema/geographic consistency only; this is not a refreshed ingestion quality or provenance report",
     }
     write_json(a.report, report)
-    print(f"POI validation: {len(pois)} rows; outside bbox {len(outside)}; partial coordinates {len(incomplete_coords)}")
+    print(
+        f"POI validation: {len(pois)} rows; outside bbox {len(outside)}; partial coordinates {len(incomplete_coords)}"
+    )
     print(f"Stale ingestion manifest: {old_manifest_matches is False}; report: {a.report}")
     if not report["passed_preflight"]:
         raise SystemExit("Dataset preflight failed: inspect report before upgrade")

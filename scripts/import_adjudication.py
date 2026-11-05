@@ -1,4 +1,5 @@
 """Safely merge adjudication decisions with the existing CSV."""
+
 import argparse
 import csv
 import json
@@ -40,13 +41,17 @@ def main():
     p.add_argument("--allow-changes", action="store_true", help="Allow replacing a previously accepted grade")
     args = p.parse_args()
 
-    known = {(x["query_id"], x["poi_id"]) for x in json.loads(Path(args.conflicts).read_text(encoding="utf-8"))}
+    known = {
+        (x["query_id"], x["poi_id"]) for x in json.loads(Path(args.conflicts).read_text(encoding="utf-8"))
+    }
     old, incoming = load(args.target), load(args.decisions)
     for pair, row in incoming.items():
         if pair not in known:
             raise ValueError(f"Not in current conflict report: {pair}")
         if pair in old and old[pair]["relevance"] != row["relevance"] and not args.allow_changes:
-            raise ValueError(f"Previously accepted grade differs for {pair}; review, then use --allow-changes")
+            raise ValueError(
+                f"Previously accepted grade differs for {pair}; review, then use --allow-changes"
+            )
     combined = dict(old)
     for pair, row in incoming.items():
         # An unchanged exported decision is not a new independent adjudication.
@@ -61,7 +66,7 @@ def main():
     fd, tmp = tempfile.mkstemp(prefix=".adjudication-", suffix=".csv", dir=target.parent)
     try:
         with os.fdopen(fd, "w", newline="", encoding="utf-8") as stream:
-            w = csv.DictWriter(stream, fieldnames=COLUMNS)
+            w = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
             w.writeheader()
             w.writerows(combined[key] for key in sorted(combined))
         os.replace(tmp, target)

@@ -1,139 +1,64 @@
 # TravelMind
 
-Персональное планирование городских путешествий. Первый этап — **Москва**: проверяем, помогает ли небольшой профиль интересов подобрать полезные места и собрать маршрут на день.
+Прототип персонального планирования городских путешествий по Москве: подбор мест по интересам и контексту поездки, объяснения рекомендаций и маршрут на день.
 
-**Статус: работающий технический прототип; качество ML ожидает человеческой разметки.** Начальные веса E3 не обучены и не признаны лучшими. Финальных Precision@5 / NDCG@10 пока нет.
+**Статус на 24 октября 2026: технический прототип и завершённый offline-эксперимент v1.** На 12 test-профилях E2 получила NDCG@10 **0,5147**, E3 — **0,4448**. Устойчивое превосходство гибридной модели и полезность для реальных туристов пока не подтверждены. Цели P@5 ≥ 0,85 и NDCG@10 ≥ 0,75 не достигнуты.
 
-## Что уже доступно
+## Что реализовано
 
-- Воспроизводимый каталог OpenStreetMap + Wikidata, нормализация, дедупликация, quality gates и lineage.
-- E0 popularity, E1 rules, E2 multilingual E5, E3 contextual hybrid; общий набор hard filters.
-- FastAPI-рекомендации, объяснения, SQLite-события и OR-Tools-маршрут на один день.
-- 40 профилей и пакет слепой ручной разметки; команды dev tuning, freeze и однократного test.
+- Каталог OSM/Wikidata, нормализация, дедупликация, контроль качества и версии данных.
+- E0 — популярность, E1 — правила, E2 — multilingual E5, E3 — семантика и контекст; общие ограничения по городу, координатам и исключённым категориям.
+- FastAPI, объяснения, SQLite-события и однодневный маршрут OR-Tools.
+- Разметка, dev-настройка, фиксация входов и защита от повторного использования test.
 
-Проверенные числа и ограничения: [результаты](reports/implementation_status.md), [качество данных](reports/quality_report.md), [latency](reports/latency.json), [инспекция данных](reports/poi_inspection.md).
+## Начало работы
 
-## Установка
+Нужны Python **3.12** и [uv](https://docs.astral.sh/uv/getting-started/installation/). Команды выполняются из корня:
 
-Нужны Python **3.12** и [uv](https://docs.astral.sh/uv/getting-started/installation/). Команды выполнять из корня репозитория.
-
-```bash
-git clone https://github.com/Virchenko/TravelMind.git
-cd TravelMind
-git switch codex/mvp-prototype
+```powershell
+git clone https://github.com/syncharl/start_up_my_copy.git
+cd start_up_my_copy
 uv sync --frozen
-uv run pytest -q
 uv run ruff check src scripts tests
-```
-
-Доступ к репозиторию и его Releases требует GitHub-авторизации команды. Основная разработка находится в Draft PR; `main` до ревью содержит стартовый README.
-
-## Данные и модель
-
-Полная сборка с открытых источников:
-
-```bash
-uv run python scripts/build_pois.py --config configs/pois_moscow.yaml
-uv run python scripts/validate_pois.py
-uv run python scripts/prepare_embeddings.py --revision 614241f622f53c4eeff9890bdc4f31cfecc418b3
-```
-
-Первый запуск требует сети: Overpass, Wikidata и Hugging Face. E5 работает на CPU; модель загружается в локальный Hugging Face cache. Ревизия модели, хеши данных и порядок POI записываются в манифесты.
-
-Готовый проверенный snapshot опубликован в Releases как prerelease `prototype-data-2026-09-17`. В нём лежат исходные ответы, canonical CSV, lineage, embeddings и пакет разметки. Загрузка и проверка:
-
-```bash
-gh release download prototype-data-2026-09-17 --pattern 'travelmind-*.tar.gz' --pattern 'SHA256SUMS' --dir artifacts
-uv run python scripts/restore_artifacts.py --directory artifacts
-uv run python scripts/download_model.py
-```
-
-Веса Hugging Face не дублируются в GitHub-архиве; `download_model.py` загружает ровно ревизию из embedding manifest. После первой загрузки API работает без сети.
-
-Offline-пересборка из исходных кешей:
-
-```bash
-uv run python scripts/build_pois.py --config configs/pois_moscow.yaml --offline
-uv run python scripts/validate_pois.py
-```
-
-Offline-сборка не делает HTTP-запросов и требует оба исходных кеша. Обновление данных меняет dataset hash; старые embeddings после этого не подходят — пересчитайте их.
-
-## Запуск и запросы
-
-```bash
-HF_HUB_OFFLINE=1 uv run uvicorn travelmind_ml.service:app --host 127.0.0.1 --port 8000
-```
-
-Документация API: <http://127.0.0.1:8000/docs>. `GET /health` подтверждает успешную загрузку каталога и модели.
-
-```bash
-curl http://127.0.0.1:8000/v1/recommend \
-  -H 'Content-Type: application/json' \
-  -d '{"profile":{"city":"Москва","interests":["музеи","современное искусство"],"avoid_tags":["рынки"],"budget_level":2,"pace":"balanced","free_text":"Интересует история города"},"top_k":10}'
-```
-
-`score` — utility для ранжирования, **не вероятность и не процент совпадения**. Координаты и категории берутся из каталога. Неизвестные цены и свежесть не заменяются выдуманными значениями. Термины вроде «без толп» влияют только на текстовое сходство; сервис не подтверждает фактическую загруженность мест.
-
-```bash
-curl http://127.0.0.1:8000/v1/route/optimize \
-  -H 'Content-Type: application/json' \
-  -d '{"day_start_min":600,"day_end_min":780,"pois":[{"poi_id":"poi_example","utility":0.9,"visit_duration_min":90,"mandatory":true,"open_minute":600,"close_minute":780}],"travel_time_matrix_min":[[0,15],[15,0]]}'
-```
-
-Для N мест нужна матрица `(N+1) × (N+1)`: индекс 0 — старт/финиш; затем места в порядке `pois`. Матрицу предоставляет вызывающая сторона. Длительность визита входит в расписание, возвращение — во время пути. Неизвестные часы возвращаются предупреждением; сырые строки OSM автоматически не интерпретируются. Невыполнимые обязательные места дают `infeasible`, исчерпание поиска — `search_limit`.
-
-События отправляются в `POST /v1/events` с идентификаторами и рангом из ответа рекомендаций. Примеры и JSON Schema: [контракты](docs/specs/contracts.md). Повтор того же `event_id` идемпотентен, конфликтующий payload даёт 409. Показ и создание элемента маршрута фиксирует вызывающий UI/backend, сам HTTP-ответ не считается показом.
-
-## Разметка и эксперименты
-
-```bash
-uv run python scripts/prepare_annotation.py
-```
-
-Откройте `data/annotation/annotation.html` в браузере. Работа локальная; CSV экспортируется кнопкой. Команда должна оценить пары, часть — двумя независимыми людьми. Инструкция: [human benchmark](docs/research/benchmark.md).
-
-```bash
-uv run python scripts/import_annotations.py /path/to/annotator1.csv /path/to/annotator2.csv
-uv run python scripts/tune_weights.py --out configs/ranker.tuned.yaml
-uv run python scripts/run_benchmark.py --split dev --config configs/ranker.tuned.yaml
-uv run python scripts/run_benchmark.py --freeze --config configs/ranker.tuned.yaml
-uv run python scripts/run_benchmark.py --split test --config configs/ranker.tuned.yaml
-```
-
-До получения ≥1000 реальных оценённых пар команды экспериментов завершаются ошибкой. Конфликты разметки и неоценённые top-K также блокируют измерение. После test нельзя изменять веса и повторно называть этот набор независимым. Финальный выбор модели оформляется отдельным изменением конфигурации по отчёту.
-
-## Проверки
-
-```bash
+uv run ruff format --check src scripts tests
 uv run pytest -q
-uv run ruff check src scripts tests
-uv run python scripts/measure_latency.py
 ```
 
-Unit/E2E используют синтетические источники и тестовый embedder; тестовая модель запрещена в обычном API. Последняя команда выполняет реальные HTTP-запросы с E5, требует подготовленных артефактов и использует временную базу событий.
+Исправления аудита и документация для промежуточной презентации находятся в ветке `audit-remediation` (до объединения с `main`). Исходный v1 сохранён в `experiment_v1_results`, commit `a080e71df085808171b80dbdd35256b35fc53ab1`.
 
-Параметры: `POI_PATH`, `EMBEDDINGS_DIR`, `RANKER_CONFIG`, `TAXONOMY_CONFIG`, `EVENTS_DB`. По умолчанию данные находятся в `data/`, пользовательские события — в `data/events/events.sqlite` и исключены из Git.
+Установка данных и модели, запуск API, запросы PowerShell и Docker: **[инструкция запуска](docs/getting-started.md)**. Тесты используют синтетические данные и тестовый embedder; они не подтверждают качество или latency E5.
 
-## Навигация для команды
+## Результаты и воспроизводимость
 
-- [Концепция и roadmap](docs/product/README.md)
-- [44 пользовательские истории](docs/product/backlog.md)
-- [Русское исходное ТЗ](docs/specs/TZ_rus.txt)
-- [Архитектура и решения](docs/architecture/README.md)
-- [Приёмка и границы](reports/implementation_status.md)
-- [Источники и лицензии](DATA_SOURCES.md)
+| Модель | Test P@5 | Test NDCG@10 |
+|---|---:|---:|
+| E0 | 0,3167 | 0,2083 |
+| E1 | 0,3333 | 0,2014 |
+| E2 | 0,5667 | 0,5147 |
+| E3 | 0,4667 | 0,4448 |
 
-Frontend, аккаунты, сохранение поездок, PDF, платёжная система и облачный запуск — следующие этапы. Это локальный прототип без production-аутентификации.
+Это сохранённые измерения v1, а не новый запуск. Все 40 профилей синтетические (28 dev / 12 test); есть 2040 размеченных пар, 408 с повторной оценкой. Старое правило рекомендовало E3 без требования превзойти E2. Оно сохранено как часть истории; для новых исследований выбор производится по dev с учётом всех четырёх моделей, test проверяет заранее выбранный вариант.
 
-## Docker
+- [Эксперимент v1, архив и ограничения](experiments/v1/README.md)
+- [Анализ ошибок E2/E3 и разметки](experiments/v1/analysis.md)
+- [Гипотеза](docs/research/hypothesis.md), [обзор литературы](docs/research/literature-review.md), [методика оценки](docs/research/evaluation-methodology.md)
+- [Независимый эксперимент v2](experiments/v2/README.md), [протокол пользовательского пилота](docs/product/pilot-protocol.md)
+- [Готовность к промежуточной презентации НИР 3](docs/research/interim-presentation-readiness.md)
 
-```bash
-docker build -t travelmind .
-docker run --rm -p 127.0.0.1:8000:8000 \
-  -v "$PWD/data:/app/data" \
-  -v "$HOME/.cache/huggingface:/root/.cache/huggingface:ro" \
-  travelmind
-```
+Данные v1 и embeddings хранятся в проверяемых архивах вне Git; в `experiments/v1/manifest.json` записаны SHA256 и исходный commit. Архивы подготовлены локально, публикация GitHub Release ещё не выполнена. Архив можно повторно собрать из сохранённого commit. Не запускайте test v1 повторно и не заменяйте его маркер доступа.
 
-Данные и модель подготовьте заранее указанными выше командами. События пишутся в подключённую папку data. CPU-сборка PyTorch для Linux зафиксирована отдельно от macOS.
+## Структура
+
+| Каталог | Назначение |
+|---|---|
+| `src/travelmind_ml/`, `scripts/`, `tests/` | Пакет, команды и проверки |
+| `configs/` | Рабочие настройки и исторические конфигурации v1 |
+| `docs/` | Запуск, архитектура, продукт, исследование и контракты |
+| `experiments/v1/`, `experiments/v2/` | Итоги v1 и план независимого v2 |
+| `data/benchmark/` | Исходные профили и рабочие CSV; не финальный snapshot v1 |
+| `data/benchmarks/`, `artifacts/` | Локальные снимки и архивы, исключены из Git |
+| `reports/` | Исторические исходные результаты и проверки |
+
+[Состояние реализации](reports/implementation_status.md) · [архитектура](docs/architecture/README.md) · [контракты API](docs/specs/contracts.md) · [продуктовый бэклог](docs/product/backlog.md) · [источники данных](DATA_SOURCES.md).
+
+Frontend, аккаунты, сохранение поездок, PDF, платежи и облачный запуск остаются в продуктовом бэклоге. Начальная E3 в `configs/ranker.yaml` оставлена для технической демонстрации, её статус — `v1_complete_not_validated_for_production`. Исторические tuned-конфигурации сохранены без изменения SHA256.

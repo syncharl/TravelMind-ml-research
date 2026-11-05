@@ -1,4 +1,3 @@
-
 """Generate a blind, offline form for additional independent POI judgements.
 
 Place in scripts/ and run from the TravelMind repository root:
@@ -6,6 +5,7 @@ uv run python scripts/prepare_repeat_annotation.py --dataset data/benchmarks/v1
 
 No labels or original annotator IDs are embedded in the HTML.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -45,10 +45,7 @@ def main() -> None:
     required = math.ceil(len(votes) / 5)
     actual = sum(len(annotators) >= 2 for annotators in votes.values())
     missing = max(0, required - actual)
-    print(
-        f"Double-labelled: {actual}/{required} required, "
-        f"{len(votes)} unique pairs; shortfall: {missing}"
-    )
+    print(f"Double-labelled: {actual}/{required} required, {len(votes)} unique pairs; shortfall: {missing}")
     if missing == 0:
         print("Already enough independently double-labelled pairs; no HTML generated.")
         return
@@ -56,13 +53,13 @@ def main() -> None:
     split = json.loads((base / "split.json").read_text(encoding="utf-8"))
     dev_ids = set(split["dev"])
     selected = [
-        key for key, annotators in sorted(votes.items())
+        key
+        for key, annotators in sorted(votes.items())
         if len(annotators) == 1 and (args.split == "all" or key[0] in dev_ids)
     ]
     if len(selected) < missing:
         raise ValueError(
-            f"Need {missing} singleton pairs but only "
-            f"{len(selected)} available on {args.split} split"
+            f"Need {missing} singleton pairs but only {len(selected)} available on {args.split} split"
         )
 
     # Prefer the originally assigned secondary task if an older generated form is available.
@@ -73,61 +70,46 @@ def main() -> None:
         anchor = "const all="
         if anchor in source:
             try:
-                original_tasks, _ = json.JSONDecoder().raw_decode(
-                    source.split(anchor, 1)[1].lstrip()
-                )
+                original_tasks, _ = json.JSONDecoder().raw_decode(source.split(anchor, 1)[1].lstrip())
             except ValueError:
                 original_tasks = []
             scheduled = [
-                (t["query_id"], t["poi_id"]) for t in original_tasks
-                if t.get("assignment") == "secondary"
+                (t["query_id"], t["poi_id"]) for t in original_tasks if t.get("assignment") == "secondary"
             ]
-            planned_singletons = [
-                key for key in scheduled if key in selected
-            ]
+            planned_singletons = [key for key in scheduled if key in selected]
             preferred = list(dict.fromkeys(planned_singletons))
-            selected = preferred + [
-                key for key in selected if key not in set(preferred)
-            ]
+            selected = preferred + [key for key in selected if key not in set(preferred)]
             if preferred:
                 print(
                     f"Found {len(preferred)} scheduled secondary tasks "
                     f"still missing independent votes; prioritizing them"
                 )
 
-    by_profile = {
-        row["query_id"]: row for row in read_csv(base / "profiles.csv")
-    }
-    by_poi = {
-        row["poi_id"]: row for row in read_csv(base / "pois.csv")
-    }
+    by_profile = {row["query_id"]: row for row in read_csv(base / "profiles.csv")}
+    by_poi = {row["poi_id"]: row for row in read_csv(base / "pois.csv")}
     tasks = []
 
     for i, (query_id, poi_id) in enumerate(selected[:missing], start=1):
         if query_id not in by_profile or poi_id not in by_poi:
-            raise ValueError(
-                f"Unknown query_id/poi_id: {query_id}, {poi_id}"
-            )
+            raise ValueError(f"Unknown query_id/poi_id: {query_id}, {poi_id}")
 
         profile = dict(by_profile[query_id])
-        profile["interests"] = json.loads(
-            profile.get("interests") or "[]"
-        )
-        profile["avoid_tags"] = json.loads(
-            profile.get("avoid_tags") or "[]"
-        )
+        profile["interests"] = json.loads(profile.get("interests") or "[]")
+        profile["avoid_tags"] = json.loads(profile.get("avoid_tags") or "[]")
 
         poi = dict(by_poi[poi_id])
         poi["tags"] = json.loads(poi.get("tags") or "[]")
 
-        tasks.append({
-            "query_id": query_id,
-            "poi_id": poi_id,
-            "profile": profile,
-            "poi": poi,
-            "assignment": "primary",  # Uses the existing form's default tab.
-            "task_id": f"extra_repeat_{i:04d}",
-        })
+        tasks.append(
+            {
+                "query_id": query_id,
+                "poi_id": poi_id,
+                "profile": profile,
+                "poi": poi,
+                "assignment": "primary",  # Uses the existing form's default tab.
+                "task_id": f"extra_repeat_{i:04d}",
+            }
+        )
 
         print(
             f"Task {i}: {query_id}, {poi_id}; "
@@ -136,9 +118,7 @@ def main() -> None:
             f"(assign a DIFFERENT person)"
         )
 
-    payload = json.dumps(
-        tasks, ensure_ascii=False
-    ).replace("<", "\\u003c")
+    payload = json.dumps(tasks, ensure_ascii=False).replace("<", "\\u003c")
 
     html = Path(args.template).read_text(encoding="utf-8")
     if "__TASK_DATA__" not in html or "__DATA_KEY__" not in html:
@@ -154,10 +134,7 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html, encoding="utf-8")
 
-    print(
-        f"Created {output}; complete with an "
-        f"independent reviewer and export CSV."
-    )
+    print(f"Created {output}; complete with an independent reviewer and export CSV.")
 
 
 if __name__ == "__main__":

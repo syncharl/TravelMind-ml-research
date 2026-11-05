@@ -110,7 +110,7 @@ def build_quality_report(raw_normalized, final, dedup_audit, quality, min_pois=5
 def save_quality_report(report, json_path, md_path):
     for path in (json_path, md_path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(json_path).write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    Path(json_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [
         "# Качество каталога POI",
         "",
@@ -123,4 +123,4 @@ def save_quality_report(report, json_path, md_path):
     ]
     lines += [f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in report["gates"].items()]
     lines += ["", "Полная статистика пропусков, категорий и покрытия — в quality_report.json."]
-    Path(md_path).write_text("\n".join(lines) + "\n")
+    Path(md_path).write_text("\n".join(lines) + "\n", encoding="utf-8")

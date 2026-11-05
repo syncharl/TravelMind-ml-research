@@ -26,9 +26,11 @@ def main():
             EVENTS_DB=str(Path(temp) / "events.sqlite"),
             HF_HUB_OFFLINE="1",
             TOKENIZERS_PARALLELISM="false",
+            PYTHONUTF8="1",
+            PYTHONIOENCODING="utf-8",
         )
         log = Path(temp) / "server.log"
-        with log.open("w") as output:
+        with log.open("w", encoding="utf-8") as output:
             proc = subprocess.Popen(
                 [
                     sys.executable,
@@ -49,7 +51,7 @@ def main():
             with httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=30) as client:
                 for _ in range(120):
                     if proc.poll() is not None:
-                        raise RuntimeError(log.read_text()[-3000:])
+                        raise RuntimeError(log.read_text(encoding="utf-8")[-3000:])
                     try:
                         health = client.get("/health")
                         if health.status_code == 200:

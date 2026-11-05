@@ -10,6 +10,7 @@ Commands:
 Run every command from the repository root, via `uv run python scripts/dataset_update.py ...`.
 Existing dataset versions are never overwritten by baseline or upgrade.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -18,7 +19,6 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import random
 import shutil
@@ -54,7 +54,7 @@ def save_rows(path, rows, columns=COLUMNS):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -62,13 +62,16 @@ def save_rows(path, rows, columns=COLUMNS):
 def stable_manifest(destination, version, metadata):
     tracked = [p for p in destination.rglob("*") if p.is_file() and p.name != "manifest.json"]
     hashes = {p.relative_to(destination).as_posix(): sha256(p) for p in sorted(tracked)}
-    write_json(destination / "manifest.json", {
-        "format": "travelmind-dataset-snapshot-v1",
-        "version": version,
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "files_sha256": hashes,
-        **metadata,
-    })
+    write_json(
+        destination / "manifest.json",
+        {
+            "format": "travelmind-dataset-snapshot-v1",
+            "version": version,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "files_sha256": hashes,
+            **metadata,
+        },
+    )
 
 
 def verify_snapshot(directory):
@@ -78,11 +81,17 @@ def verify_snapshot(directory):
         raise ValueError("Unsupported or missing snapshot manifest")
     # Annotation CSVs may be appended during the active version's annotation phase.
     # The input snapshot for an *upgrade*, however, must be resealed first.
-    stale = [name for name, digest in m["files_sha256"].items()
-             if not (directory / name).is_file() or sha256(directory / name) != digest]
+    stale = [
+        name
+        for name, digest in m["files_sha256"].items()
+        if not (directory / name).is_file() or sha256(directory / name) != digest
+    ]
     if stale:
-        raise ValueError("Snapshot files changed after manifest creation: " + ", ".join(stale)
-                         + "; seal again with 'seal' after reviewing the changes")
+        raise ValueError(
+            "Snapshot files changed after manifest creation: "
+            + ", ".join(stale)
+            + "; seal again with 'seal' after reviewing the changes"
+        )
     return m
 
 
@@ -99,8 +108,11 @@ def seal_snapshot(directory):
         if sha256(directory / name) != digest:
             raise ValueError("Non-annotation artifact changed; create a new dataset version: " + name)
     load_artifact(directory / "pois.csv", directory / "embeddings")
-    m["files_sha256"] = {p.relative_to(directory).as_posix(): sha256(p)
-                          for p in sorted(directory.rglob("*")) if p.is_file() and p.name != "manifest.json"}
+    m["files_sha256"] = {
+        p.relative_to(directory).as_posix(): sha256(p)
+        for p in sorted(directory.rglob("*"))
+        if p.is_file() and p.name != "manifest.json"
+    }
     m["sealed_at"] = datetime.now(timezone.utc).isoformat()
     write_json(directory / "manifest.json", m)
     print(f"Sealed snapshot: {directory}")
@@ -124,7 +136,11 @@ def write_new_dir(destination, producer):
 
 
 def check_version(version):
-    if not version or not all(c.isascii() and (c.isalnum() or c in "-_.") for c in version) or version.startswith("."):
+    if (
+        not version
+        or not all(c.isascii() and (c.isalnum() or c in "-_.") for c in version)
+        or version.startswith(".")
+    ):
         raise ValueError("Version must contain only letters, digits, _, - or . and not start with '.'")
 
 
@@ -139,20 +155,30 @@ def diff_pois(old, new):
     for pid in sorted(left.keys() & right.keys()):
         changes = sorted(k for k in left[pid] if left[pid][k] != right[pid][k])
         if changes:
-            modified.append({"poi_id": pid, "changed_fields": changes,
-                             "embedding_text_changed": poi_to_text(old_by_id[pid]) != poi_to_text(new_by_id[pid])})
+            modified.append(
+                {
+                    "poi_id": pid,
+                    "changed_fields": changes,
+                    "embedding_text_changed": poi_to_text(old_by_id[pid]) != poi_to_text(new_by_id[pid]),
+                }
+            )
     return {
-        "old_count": len(old), "new_count": len(new),
-        "added": added, "removed": removed, "modified": modified,
+        "old_count": len(old),
+        "new_count": len(new),
+        "added": added,
+        "removed": removed,
+        "modified": modified,
         "unchanged_count": len(left.keys() & right.keys()) - len(modified),
         "policy": "All human annotations for modified or removed POIs are invalidated conservatively, even if only non-text fields changed.",
     }
 
 
 def summarize(diff):
-    return (f"POI: {diff['old_count']} -> {diff['new_count']} | "
-            f"added {len(diff['added'])}, removed {len(diff['removed'])}, "
-            f"modified {len(diff['modified'])}, unchanged {diff['unchanged_count']}")
+    return (
+        f"POI: {diff['old_count']} -> {diff['new_count']} | "
+        f"added {len(diff['added'])}, removed {len(diff['removed'])}, "
+        f"modified {len(diff['modified'])}, unchanged {diff['unchanged_count']}"
+    )
 
 
 def command_baseline(a):
@@ -173,10 +199,17 @@ def command_baseline(a):
                 save_rows(staging / name, [])
             else:
                 shutil.copy2(source, staging / name)
-        stable_manifest(staging, a.version, {"source": "baseline", "poi_count": len(pois),
-                                              "embedding_model": meta["embedding_model"],
-                                              "embedding_model_version": meta["embedding_model_version"],
-                                              "poi_text_code_sha256": sha256("src/travelmind_ml/text.py")})
+        stable_manifest(
+            staging,
+            a.version,
+            {
+                "source": "baseline",
+                "poi_count": len(pois),
+                "embedding_model": meta["embedding_model"],
+                "embedding_model_version": meta["embedding_model_version"],
+                "poi_text_code_sha256": sha256("src/travelmind_ml/text.py"),
+            },
+        )
         load_artifact(staging / "pois.csv", staging / "embeddings")
 
     write_new_dir(dest, producer)
@@ -206,14 +239,18 @@ def filter_annotations(baseline, staging, diff):
         keep = []
         for r in rows:
             if r["poi_id"] in stale_ids:
-                invalid.append({**{key: r.get(key, "") for key in COLUMNS}, "source": name,
-                                "invalidation_reason": reason[r["poi_id"]]})
+                invalid.append(
+                    {
+                        **{key: r.get(key, "") for key in COLUMNS},
+                        "source": name,
+                        "invalidation_reason": reason[r["poi_id"]],
+                    }
+                )
             else:
                 keep.append(r)
         save_rows(staging / name, keep)
         preserved[name] = len(keep)
-    save_rows(staging / "invalidated_annotations.csv", invalid,
-              (*COLUMNS, "source", "invalidation_reason"))
+    save_rows(staging / "invalidated_annotations.csv", invalid, (*COLUMNS, "source", "invalidation_reason"))
     return {"preserved_annotations": preserved, "invalidated_annotation_rows": len(invalid)}
 
 
@@ -222,9 +259,11 @@ def command_upgrade(a):
     baseline = Path(a.baseline)
     verify_snapshot(baseline)
     baseline_info = json.loads((baseline / "manifest.json").read_text(encoding="utf-8"))
-    if (baseline_info.get("poi_text_code_sha256")
-            and baseline_info["poi_text_code_sha256"] != sha256("src/travelmind_ml/text.py")
-            and not a.full_reembed):
+    if (
+        baseline_info.get("poi_text_code_sha256")
+        and baseline_info["poi_text_code_sha256"] != sha256("src/travelmind_ml/text.py")
+        and not a.full_reembed
+    ):
         raise ValueError("poi_to_text() implementation changed: run upgrade with --full-reembed")
     old, old_matrix, meta = load_artifact(baseline / "pois.csv", baseline / "embeddings")
     new = load_pois(a.pois)
@@ -233,19 +272,30 @@ def command_upgrade(a):
     if dest.exists():
         raise FileExistsError(f"Refusing to overwrite dataset version: {dest}")
     old_indices = {p.poi_id: i for i, p in enumerate(old)}
-    need_encode = [(i, p) for i, p in enumerate(new)
-                   if a.full_reembed or p.poi_id not in old_indices
-                   or poi_to_text(p) != poi_to_text(old[old_indices[p.poi_id]])]
+    need_encode = [
+        (i, p)
+        for i, p in enumerate(new)
+        if a.full_reembed
+        or p.poi_id not in old_indices
+        or poi_to_text(p) != poi_to_text(old[old_indices[p.poi_id]])
+    ]
     dim = int(meta["dimension"])
     matrix = np.empty((len(new), dim), dtype=np.float32)
     for i, poi in enumerate(new):
-        if not a.full_reembed and poi.poi_id in old_indices and poi_to_text(poi) == poi_to_text(old[old_indices[poi.poi_id]]):
+        if (
+            not a.full_reembed
+            and poi.poi_id in old_indices
+            and poi_to_text(poi) == poi_to_text(old[old_indices[poi.poi_id]])
+        ):
             matrix[i] = old_matrix[old_indices[poi.poi_id]]
     if need_encode:
         from travelmind_ml.embeddings import SentenceTransformerEmbedder
-        model = SentenceTransformerEmbedder(meta["embedding_model"],
-                                            revision=meta["embedding_model_version"],
-                                            local_files_only=not a.allow_download)
+
+        model = SentenceTransformerEmbedder(
+            meta["embedding_model"],
+            revision=meta["embedding_model_version"],
+            local_files_only=not a.allow_download,
+        )
         if model.dimension != dim or model.revision != meta["embedding_model_version"]:
             raise ValueError("Embedding model version or dimension changed")
         fresh = model.encode_documents([poi_to_text(p) for _, p in need_encode])
@@ -267,29 +317,41 @@ def command_upgrade(a):
         np.save(embeds / "embeddings.npy", matrix, allow_pickle=False)
         write_json(embeds / "poi_ids.json", [p.poi_id for p in new])
         updated_meta = dict(meta)
-        updated_meta.update({
-            "dataset_sha256": sha256(staging / "pois.csv"),
-            "count": len(new), "dimension": dim,
-            "embeddings_sha256": sha256(embeds / "embeddings.npy"),
-            "poi_ids_sha256": sha256(embeds / "poi_ids.json"),
-            "reused_vectors": len(new) - len(need_encode),
-            "recomputed_vectors": len(need_encode),
-        })
+        updated_meta.update(
+            {
+                "dataset_sha256": sha256(staging / "pois.csv"),
+                "count": len(new),
+                "dimension": dim,
+                "embeddings_sha256": sha256(embeds / "embeddings.npy"),
+                "poi_ids_sha256": sha256(embeds / "poi_ids.json"),
+                "reused_vectors": len(new) - len(need_encode),
+                "recomputed_vectors": len(need_encode),
+            }
+        )
         write_json(embeds / "manifest.json", updated_meta)
         load_artifact(staging / "pois.csv", embeds)
-        stable_manifest(staging, a.version, {
-            "source": "upgrade", "baseline": str(baseline),
-            "poi_count": len(new), "embedding_model": meta["embedding_model"],
-            "embedding_model_version": meta["embedding_model_version"],
-            "reused_vectors": len(new) - len(need_encode),
-            "recomputed_vectors": len(need_encode),
-            "poi_text_code_sha256": sha256("src/travelmind_ml/text.py"), **annotation_stats,
-        })
+        stable_manifest(
+            staging,
+            a.version,
+            {
+                "source": "upgrade",
+                "baseline": str(baseline),
+                "poi_count": len(new),
+                "embedding_model": meta["embedding_model"],
+                "embedding_model_version": meta["embedding_model_version"],
+                "reused_vectors": len(new) - len(need_encode),
+                "recomputed_vectors": len(need_encode),
+                "poi_text_code_sha256": sha256("src/travelmind_ml/text.py"),
+                **annotation_stats,
+            },
+        )
 
     write_new_dir(dest, producer)
     print(summarize(diff))
-    print(f"New version: {dest}; reused vectors {len(new)-len(need_encode)}, recomputed {len(need_encode)}")
-    print("Annotations for ALL modified/removed POIs were moved to invalidated_annotations.csv; never assigned automatic relevance=0.")
+    print(f"New version: {dest}; reused vectors {len(new) - len(need_encode)}, recomputed {len(need_encode)}")
+    print(
+        "Annotations for ALL modified/removed POIs were moved to invalidated_annotations.csv; never assigned automatic relevance=0."
+    )
     print("Run 'audit --dataset ... --split all --html ...' before benchmarking.")
 
 
@@ -306,14 +368,18 @@ def command_audit(a):
     from travelmind_ml.benchmark import load_judgements, load_split
     from travelmind_ml.embeddings import SentenceTransformerEmbedder
     from travelmind_ml.ranker import ContentContextRanker
+
     pois, matrix, meta = load_artifact(ds / "pois.csv", ds / "embeddings")
     profiles = load_profiles(ds / "profiles.csv")
     split = load_split(ds / "split.json", profiles)
-    labels, pairs = load_judgements(ds / "judgements.csv", profiles, {p.poi_id for p in pois}, ds / "adjudication.csv")
+    labels, pairs = load_judgements(
+        ds / "judgements.csv", profiles, {p.poi_id for p in pois}, ds / "adjudication.csv"
+    )
     config_path = a.config or str(ds / "ranker.yaml")
     ranker = ContentContextRanker(
         SentenceTransformerEmbedder(meta["embedding_model"], meta["embedding_model_version"], True),
-        config_path, str(ds / "taxonomy.yaml"),
+        config_path,
+        str(ds / "taxonomy.yaml"),
     )
     selected_ids = sorted(profiles) if a.split == "all" else split[a.split]
     missing = set()
@@ -325,9 +391,12 @@ def command_audit(a):
                     missing.add((query_id, result.poi_id))
     tasks = sorted(missing)
     report = {
-        "dataset_version": m["version"], "split": a.split,
-        "ranker_config": config_path, "ranker_config_sha256": sha256(config_path),
-        "profiles_checked": len(selected_ids), "unique_judged_pairs": len(pairs),
+        "dataset_version": m["version"],
+        "split": a.split,
+        "ranker_config": config_path,
+        "ranker_config_sha256": sha256(config_path),
+        "profiles_checked": len(selected_ids),
+        "unique_judged_pairs": len(pairs),
         "unjudged_top10_pairs": len(tasks),
         "missing_pairs": [{"query_id": q, "poi_id": p} for q, p in tasks],
     }
@@ -345,17 +414,24 @@ def command_audit(a):
             print("WARNING: Additional double labels needed among previously single-labelled pairs")
         repeat = set(randomizer.sample(range(len(tasks)), needed_double))
         records = [
-            {"query_id": q, "poi_id": pid, "profile": profiles[q].model_dump(mode="json"),
-             "poi": lookup[pid].model_dump(mode="json"), "task_id": str(i), "assignment": "primary"}
+            {
+                "query_id": q,
+                "poi_id": pid,
+                "profile": profiles[q].model_dump(mode="json"),
+                "poi": lookup[pid].model_dump(mode="json"),
+                "task_id": str(i),
+                "assignment": "primary",
+            }
             for i, (q, pid) in enumerate(tasks)
         ]
-        records += [{**records[i], "task_id": f"{i}b", "assignment": "secondary"}
-                    for i in sorted(repeat)]
+        records += [{**records[i], "task_id": f"{i}b", "assignment": "secondary"} for i in sorted(repeat)]
         blob = json.dumps(records, ensure_ascii=False).replace("<", "\\u003c")
         page = Path(a.template).read_text(encoding="utf-8")
         if "__TASK_DATA__" not in page or "__DATA_KEY__" not in page:
             raise ValueError("Not a supported annotation HTML template")
-        page = page.replace("__TASK_DATA__", blob).replace("__DATA_KEY__", hashlib.sha256(blob.encode()).hexdigest()[:16])
+        page = page.replace("__TASK_DATA__", blob).replace(
+            "__DATA_KEY__", hashlib.sha256(blob.encode()).hexdigest()[:16]
+        )
         out = Path(a.html)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
@@ -367,7 +443,9 @@ def command_audit(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
-    baseline = sub.add_parser("baseline", help="Copy consistent live inputs into an independent dataset version")
+    baseline = sub.add_parser(
+        "baseline", help="Copy consistent live inputs into an independent dataset version"
+    )
     baseline.add_argument("--version", required=True)
     baseline.add_argument("--root", default="data/benchmarks")
     baseline.add_argument("--pois", default="data/final/pois.csv")
@@ -390,9 +468,13 @@ def main():
     upgrade.add_argument("--root", default="data/benchmarks")
     upgrade.add_argument("--pois", default="data/final/pois.csv")
     upgrade.add_argument("--full-reembed", action="store_true")
-    upgrade.add_argument("--allow-download", action="store_true", help="Download E5 weights if not already cached")
+    upgrade.add_argument(
+        "--allow-download", action="store_true", help="Download E5 weights if not already cached"
+    )
     upgrade.set_defaults(func=command_upgrade)
-    audit = sub.add_parser("audit", help="Find missing top-10 relevance judgements and create an offline form")
+    audit = sub.add_parser(
+        "audit", help="Find missing top-10 relevance judgements and create an offline form"
+    )
     audit.add_argument("--dataset", required=True)
     audit.add_argument("--split", choices=["dev", "test", "all"], default="all")
     audit.add_argument("--out", default="reports/coverage.json")

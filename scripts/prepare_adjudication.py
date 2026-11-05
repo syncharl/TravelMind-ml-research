@@ -2,6 +2,7 @@
 
 Run from the TravelMind repository root.
 """
+
 import argparse
 import csv
 import hashlib
@@ -42,14 +43,16 @@ def main():
             profile[field] = json.loads(profile.get(field) or "[]")
         poi = dict(pois[poi_id])
         poi["tags"] = json.loads(poi.get("tags") or "[]")
-        cases.append({
-            "query_id": query_id,
-            "poi_id": poi_id,
-            "profile": profile,
-            "poi": poi,
-            "votes": row["votes"],
-            "existing": decisions.get((query_id, poi_id)),
-        })
+        cases.append(
+            {
+                "query_id": query_id,
+                "poi_id": poi_id,
+                "profile": profile,
+                "poi": poi,
+                "votes": row["votes"],
+                "existing": decisions.get((query_id, poi_id)),
+            }
+        )
     cases.sort(key=lambda case: (case["query_id"], case["poi_id"]))
     payload = json.dumps(cases, ensure_ascii=False).replace("<", "\\u003c")
     fingerprint = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
@@ -60,7 +63,9 @@ def main():
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(document, encoding="utf-8")
-    print(f"Created {output}: {len(cases)} conflicts, {sum(x['existing'] is not None for x in cases)} already resolved")
+    print(
+        f"Created {output}: {len(cases)} conflicts, {sum(x['existing'] is not None for x in cases)} already resolved"
+    )
 
 
 if __name__ == "__main__":

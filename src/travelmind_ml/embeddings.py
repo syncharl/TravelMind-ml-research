@@ -110,14 +110,14 @@ def load_artifact(pois_path, output_dir):
     from .data import load_pois
 
     output = Path(output_dir)
-    meta = json.loads((output / "manifest.json").read_text())
+    meta = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     pois = load_pois(pois_path)
     if meta["dataset_sha256"] != sha256(pois_path):
         raise ValueError("Dataset/embedding hash mismatch")
     for filename, key in [("embeddings.npy", "embeddings_sha256"), ("poi_ids.json", "poi_ids_sha256")]:
         if sha256(output / filename) != meta[key]:
             raise ValueError("Corrupt embedding artifact")
-    ids = json.loads((output / "poi_ids.json").read_text())
+    ids = json.loads((output / "poi_ids.json").read_text(encoding="utf-8"))
     if ids != [p.poi_id for p in pois]:
         raise ValueError("POI order mismatch")
     matrix = np.load(output / "embeddings.npy", allow_pickle=False)

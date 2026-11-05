@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-10-24T07:16:48.673437+00:00",
+  "scope": "Real cached E5; in-process FastAPI smoke, not HTTP latency or hold-out evaluation",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.15",
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "poi_count": 5689,
+    "model_version": "content-context-v1",
+    "validation_status": "v1_complete_not_validated_for_production"
+  },
+  "recommendation_count": 5,
+  "versions": {
+    "ranker_version": "content-context-v1",
+    "feature_version": "v1",
+    "weights_version": "initial-v1",
+    "profile_template_version": "v1",
+    "dataset_version": "moscow-4638f8bac11e4bee",
+    "embedding_model_version": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "ranker_config_sha256": "e64eaf97c49bc4904c46bdd4320582fb32956f071063b98cbd72aeb314c7e1eb",
+    "taxonomy_sha256": "67cf08a42160d0fc463bf167f2e99198f6088160174361d0d4e17b3dbfe0f21a"
+  },
+  "event_persistence_and_idempotency": "passed",
+  "route": {
+    "status": "feasible",
+    "selected_pois": [
+      "poi_46028641d21554c9"
+    ],
+    "total_utility": 0.9,
+    "total_travel_time_min": 30,
+    "schedule": [
+      {
+        "poi_id": "poi_46028641d21554c9",
+        "arrival_min": 615,
+        "departure_min": 705
+      }
+    ],
+    "warnings": [],
+    "optimality_claimed": false
+  }
+}

@@ -1,6 +1,25 @@
 import pytest
 
 
+@pytest.mark.parametrize("variant", ["E2", "E3"])
+def test_semantic_variants_keep_query_encoding(runtime, profile, variant, monkeypatch):
+    calls = []
+    original = runtime.ranker.embedder.encode_queries
+
+    def tracked(texts):
+        calls.append(texts)
+        return original(texts)
+
+    monkeypatch.setattr(runtime.ranker.embedder, "encode_queries", tracked)
+    with pytest.raises(ValueError, match="Precomputed embeddings required"):
+        runtime.ranker.recommend(profile, runtime.pois, variant=variant)
+    results = runtime.ranker.recommend(
+        profile, runtime.pois, poi_embeddings=runtime.embeddings, variant=variant
+    )
+    assert len(calls) == 1
+    assert any(result.breakdown.semantic > 0 for result in results)
+
+
 @pytest.mark.parametrize("variant", ["E0", "E1", "E2", "E3"])
 def test_filters_and_determinism(runtime, profile, variant):
     ranker = runtime.ranker

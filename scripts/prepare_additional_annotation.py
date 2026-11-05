@@ -38,10 +38,8 @@ for query_id, poi_id in pairs:
 rng = random.Random(42)
 rng.shuffle(records)
 repeat = set(rng.sample(range(len(records)), math.ceil(len(records) * 0.2)))
-tasks = [dict(record, task_id=f"extra-{i}", assignment="primary")
-         for i, record in enumerate(records)]
-tasks += [dict(records[i], task_id=f"extra-{i}-secondary", assignment="secondary")
-          for i in sorted(repeat)]
+tasks = [dict(record, task_id=f"extra-{i}", assignment="primary") for i, record in enumerate(records)]
+tasks += [dict(records[i], task_id=f"extra-{i}-secondary", assignment="secondary") for i in sorted(repeat)]
 
 serialized = json.dumps(tasks, ensure_ascii=False).replace("<", "\\u003c")
 fingerprint = hashlib.sha256(serialized.encode("utf-8")).hexdigest()[:16]
@@ -50,5 +48,4 @@ html = template.replace("__TASK_DATA__", serialized).replace("__DATA_KEY__", fin
 output = Path("data/annotation/additional_annotation.html")
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text(html, encoding="utf-8")
-print(f"Supplementary annotation: {len(pairs)} unique pairs, "
-      f"{len(repeat)} second reviews. Form: {output}")
+print(f"Supplementary annotation: {len(pairs)} unique pairs, {len(repeat)} second reviews. Form: {output}")

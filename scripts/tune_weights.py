@@ -42,5 +42,7 @@ if __name__ == "__main__":
         if score > best[0]:
             best = (score, weights)
     ranker.config.update(weights=best[1], weights_version="dev-tuned-v1")
-    Path(a.out).write_text(yaml.safe_dump(ranker.config, allow_unicode=True, sort_keys=False))
+    Path(a.out).write_text(
+        yaml.safe_dump(ranker.config, allow_unicode=True, sort_keys=False), encoding="utf-8", newline="\n"
+    )
     print({"dev_ndcg": best[0], "weights": best[1], "output": a.out})
