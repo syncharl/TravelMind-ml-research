@@ -1,0 +1,11 @@
+{
+  "dataset_sha256": "4638f8bac11e4bee9863c084da50decc594efb5f37db7278bcd3fd2927a56ffb",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_model_version": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "dimension": 384,
+  "count": 5689,
+  "embeddings_sha256": "88448786a7eb07f4acf18ee8605b62b794436479977e8b38ce9c8a36ce46d373",
+  "poi_ids_sha256": "14135e40b50c4204b1a344cf19159f99fc756e3c83e43fabb16ffb8b3e7400b7",
+  "profile_template_version": "v1",
+  "poi_template_version": "v1"
+}
