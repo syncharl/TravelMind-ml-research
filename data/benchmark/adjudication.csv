@@ -1,8 +1,8 @@
 query_id,poi_id,relevance,annotator_id
 q001,poi_1849c11b4b0357e6,2,ann_02
-q002,poi_d53d379a09575dc4,3,ann_02
-q003,poi_7a63efb7418f5bfc,1,ann_02
-q003,poi_ca441893014b5e14,0,ann_02
+q002,poi_d53d379a09575dc4,2,ann_03
+q003,poi_7a63efb7418f5bfc,2,ann_03
+q003,poi_ca441893014b5e14,2,ann_03
 q004,poi_066d51904946531c,3,ann_02
 q004,poi_5c75179757375d9a,3,ann_02
 q005,poi_1849c11b4b0357e6,2,ann_02

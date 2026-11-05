@@ -123,6 +123,7 @@ def benchmark_inputs(args):
     ranker = ContentContextRanker(
         SentenceTransformerEmbedder(meta["embedding_model"], meta["embedding_model_version"], True),
         args.config,
+        args.taxonomy,
     )
     return pois, matrix, meta, profiles, split, labels, ranker
 
@@ -138,6 +139,7 @@ def add_arguments(p):
         "config": "configs/ranker.yaml",
     }.items():
         p.add_argument("--" + flag, default=default)
+    p.add_argument("--taxonomy", default="configs/taxonomy.yaml")
 
 
 def input_fingerprint(args):
@@ -148,7 +150,7 @@ def input_fingerprint(args):
         args.split_file,
         args.config,
         str(Path(args.embeddings) / "manifest.json"),
-        "configs/taxonomy.yaml",
+        args.taxonomy,
     ]
     if Path(args.adjudication).exists():
         paths.append(args.adjudication)

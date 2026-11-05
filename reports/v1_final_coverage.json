@@ -1,0 +1,10 @@
+{
+  "dataset_version": "v1",
+  "split": "all",
+  "ranker_config": "configs/ranker.tuned.yaml",
+  "ranker_config_sha256": "0516d2603c671e7c9645e7539b8d469795d6dcf960a933818a20c69eaf23953d",
+  "profiles_checked": 40,
+  "unique_judged_pairs": 2040,
+  "unjudged_top10_pairs": 0,
+  "missing_pairs": []
+}
