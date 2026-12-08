@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Выбор мест в Москве</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:48rem;margin:3rem auto;padding:0 1rem;color:#172923}button,input{font:inherit;margin:.3rem 0;padding:.4rem}input{display:block;width:94%}label{display:block}li{margin-bottom:.75rem}button:disabled{opacity:.55}[hidden]{display:none!important}</style>
+<h1>Выбор мест в Москве</h1><p>На задание отведено 15 минут. Можно пользоваться привычными картами и поисковыми системами. Запишите три разных места, куда вы действительно согласились бы пойти. Время заканчивается, когда вы подтверждаете список. Таймер включает чтение задания.</p>
+<button id="start">Начать задание</button><main hidden id="session"><p id="clock" role="status"></p><h2>Ваша поездка</h2><p>__QUERY__</p><p><a target="_blank" rel="noreferrer" href="https://yandex.ru/maps/213/moscow/">Открыть карту Москвы</a></p>__LIST__
+<form id="choices"><h2>Мои три места</h2><label>Первое<input required maxlength="250"></label><label>Второе<input required maxlength="250"></label><label>Третье<input required maxlength="250"></label><button>Принимаю список</button></form></main>
+<p role="status" id="status"></p><button hidden id="save">Скачать результат для координатора</button>
+<script>
+const meta=__META__, key='travelmind-'+meta.release+'-'+meta.participant+'-'+meta.period;
+const start=document.querySelector('#start'), pane=document.querySelector('#session'), form=document.querySelector('#choices'), save=document.querySelector('#save');
+const fields=[...form.querySelectorAll('input')], statusEl=document.querySelector('#status');
+let state=JSON.parse(localStorage.getItem(key)||'null'), timer;
+function keep(){localStorage.setItem(key,JSON.stringify(state))}
+function elapsed(){return Math.max(0,(Date.now()-state.start)/1000)}
+function end(status){if(state.result)return;state.result={...meta,status,elapsed_seconds:status==='timeout'?meta.limit:Math.min(meta.limit,Math.max(.001,elapsed())),places:fields.map(el=>el.value.trim()),started_utc:new Date(state.start).toISOString()};keep();render()}
+function tick(){if(elapsed()>=meta.limit){end('timeout');return}document.querySelector('#clock').textContent='Осталось секунд: '+Math.ceil(meta.limit-elapsed())}
+function render(){clearInterval(timer);start.hidden=!!state;pane.hidden=!state||!!state.result;save.hidden=!state?.result;if(!state)return;
+if(state.result){statusEl.textContent=state.result.status==='accepted'?'Список принят.':'Время вышло.';return}
+fields.forEach((f,i)=>f.value=state.draft[i]||'');tick();if(!state.result)timer=setInterval(tick,250)}
+start.onclick=()=>{state={start:Date.now(),draft:[]};keep();render()};
+form.oninput=()=>{state.draft=fields.map(f=>f.value);keep()};
+form.onsubmit=e=>{e.preventDefault();if(elapsed()>=meta.limit){end('timeout');return}const v=fields.map(f=>f.value.trim().toLocaleLowerCase('ru'));if(v.includes('')||new Set(v).size!==3){statusEl.textContent='Укажите три разных места.';return}end('accepted')};
+save.onclick=()=>{const blob=new Blob([JSON.stringify(state.result,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=meta.participant+'-'+meta.period+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};render();
+</script></html>
