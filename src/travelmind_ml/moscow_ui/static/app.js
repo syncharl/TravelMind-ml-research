@@ -121,7 +121,7 @@ async function lookup() {
     if (id !== sequence) return;
     current = data.items;
     el("count").textContent = current.length ? "Мест в подборке: " + current.length : "";
-    message(current.length ? titles[data.method] + (data.origin === "snapshot" ? " · сохранённая выдача примера" : " · по вашему запросу") : "Подходящих мест в каталоге не найдено.");
+    message(current.length ? titles[data.method] + (data.origin === "snapshot" ? " · сохранённая выдача примера" : " · по вашему запросу") : "Совпадений по словам нет. Для поиска по смыслу доступен E5.");
     el("terms").hidden = data.expansion.length === 0;
     el("terms").textContent = data.expansion.length ? "Добавлено к запросу: " + data.expansion.join(" · ") : "";
     renderLists();

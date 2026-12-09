@@ -44,8 +44,15 @@ jobs:
           base = 'http://127.0.0.1:8000'
           assert b'TravelMind' in web.urlopen(base).read()
           catalog = json.load(web.urlopen(base + '/api/catalog'))
-          for query, method, origin in [(catalog['examples'][0]['query'], 'E2', 'snapshot'), ('балет', 'BM25', 'live')]:
-              req = web.Request(base + '/api/search', data=json.dumps(dict(query=query,method=method)).encode(), headers={'Content-Type':'application/json'})
+          cases = [
+              (catalog['examples'][0]['query'], 'E2', 'snapshot', 10),
+              ('московский планетарий и космонавтика', 'BM25', 'live', 10),
+              ('зхйфыъгг', 'BM25', 'live', 0),
+          ]
+          for query, method, origin, count in cases:
+              data = json.dumps({'query': query, 'method': method}).encode()
+              req = web.Request(base + '/api/search', data=data, headers={'Content-Type': 'application/json'})
               result = json.load(web.urlopen(req))
-              assert result['origin'] == origin and len(result['items']) == 10
+              observed = result['method'], result['origin'], len(result['items'])
+              assert observed == (method, origin, count), (query, observed)
           PYTHON
