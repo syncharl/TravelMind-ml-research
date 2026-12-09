@@ -5,7 +5,7 @@ __pycache__
 .pytest_tmp
 .ruff_cache
 dist
-data
+/data/
 artifacts
 *.sqlite*
 .env

@@ -15,7 +15,7 @@ textarea{width:100%;min-height:85px;resize:vertical}input[type=text]{width:160px
 </style>
 </head><body><main>
 <header><small>TRAVELMIND · HUMAN BENCHMARK · OFFLINE</small><h1>Разрешение конфликтов</h1>
-<p>Изучите профиль и место, выберите окончательную оценку от 0 до 3. Данные остаются в вашем браузере до экспорта CSV. Это независимое решение координатора, а не среднее оценок.</p>
+<p>Требуется независимая итоговая оценка от 0 до 3 по профилю и карточке места. До экспорта CSV записи хранятся в браузере.</p>
 <label>Анонимный ID координатора <input id="ann" type="text" value="ann_03" pattern="ann_[A-Za-z0-9_-]+" maxlength="80"></label>
 <p id="progress" role="status"></p></header>
 <section id="empty"><p>Неразрешённых конфликтов в данном файле нет.</p></section>
@@ -34,7 +34,7 @@ textarea{width:100%;min-height:85px;resize:vertical}input[type=text]{width:160px
 <textarea id="reason" placeholder="Почему принята эта оценка?"></textarea>
 <div class="controls"><button id="prev">← Назад</button><button id="next">Далее →</button>
 <button id="next_unresolved">К неразрешённому</button><button class="primary" id="export">Экспорт CSV</button></div>
-<p id="status" aria-live="polite"></p><small>Экспортируйте CSV перед сменой браузера или очисткой его данных. Импорт выполняется отдельным Python-скриптом и не переписывает чужие решения без разрешения.</small>
+<p id="status" aria-live="polite"></p><small>До смены браузера или очистки данных требуется экспорт CSV. Импорт выполняется отдельным Python-скриптом и не переписывает чужие решения без разрешения.</small>
 </section></main>
 <script>
 'use strict';

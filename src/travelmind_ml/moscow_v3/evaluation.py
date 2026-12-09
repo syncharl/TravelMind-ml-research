@@ -6,7 +6,7 @@ import random
 import numpy as np
 
 from travelmind_ml.metrics import ndcg_at_k, precision_at_k
-from .ranking import BASE, data, dump, read_json, read_rows, sha, write_rows
+from .ranking import BASE, data, dump, read_json, read_rows, release_fingerprint, sha, write_rows
 
 GRADE_FIELDS = [
     "task",
@@ -276,7 +276,7 @@ def label_digest(work, split):
 
 
 def evaluate(work, split):
-    fp = sha(BASE / "manifest.json")
+    fp = release_fingerprint()
     if split == "test":
         frozen = read_json(work / "freeze.json")
         if frozen != {
@@ -313,7 +313,7 @@ def evaluate(work, split):
 def freeze(work):
     validate()
     report = read_json(work / "dev_report.json")
-    fp = sha(BASE / "manifest.json")
+    fp = release_fingerprint()
     if report["release"] != fp or report["labels"] != label_digest(work, "dev") or report["split"] != "dev":
         raise ValueError("Re-evaluate current dev labels before freezing")
     obj = {"release": fp, "dev_report": sha(work / "dev_report.json"), "dev_labels": report["labels"]}

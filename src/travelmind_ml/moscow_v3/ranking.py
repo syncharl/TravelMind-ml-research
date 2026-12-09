@@ -44,6 +44,12 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def release_fingerprint(digest=None):
+    if digest is None:
+        digest = sha(BASE / "manifest.json")
+    return read_json(BASE / "compatible_releases.json").get(digest, digest)
+
+
 def data():
     pois = {r["poi_id"]: r for r in read_rows(BASE / "data/places.csv") if r["cohort"] == "benchmark"}
     profiles = {r["profile_id"]: r for r in read_rows(BASE / "data/profiles.csv")}
@@ -111,10 +117,8 @@ def mmr(order, scores, vectors, cats, cfg):
     return result
 
 
-def compute(pois, profiles, cfg, concepts, taxonomy, embedder):
+def catalog_texts(pois, taxonomy):
     ids = sorted(pois)
-    keys = sorted(profiles)
-    cats = np.array([pois[p]["category"] for p in ids])
     docs = [
         ". ".join(
             s
@@ -129,52 +133,68 @@ def compute(pois, profiles, cfg, concepts, taxonomy, embedder):
         )
         for p in ids
     ]
-    queries = [profiles[q]["query"] for q in keys]
-    matrix = embedder.encode_documents(docs)
-    plain = embedder.encode_queries(queries)
-    std = plain @ matrix.T
-    concept_matrix = embedder.encode_documents([c[0] + ". " + c[2] for c in concepts])
-    nearest = plain @ concept_matrix.T
-    choices = [
-        concepts_for(s, concepts, cfg["qe_max_concepts"], row)
-        for s, row in zip(queries, nearest, strict=True)
-    ]
-    expansions = {q: [concepts[j][2] for j in c] for q, c in zip(keys, choices, strict=True)}
-    expanded = plain.copy()
-    changed = [i for i, q in enumerate(keys) if expansions[q]]
-    if changed:
-        expanded[changed] = embedder.encode_queries(
-            [queries[i] + ". " + ". ".join(expansions[keys[i]]) for i in changed]
+    return ids, docs
+
+
+class SearchIndex:
+    def __init__(self, pois, taxonomy, concepts, embedder):
+        self.ids, self.docs = catalog_texts(pois, taxonomy)
+        self.cats = np.array([pois[p]["category"] for p in self.ids])
+        self.popularity = np.argsort(
+            -np.array([int(pois[p]["views_month"]) for p in self.ids]), kind="stable"
         )
-    enhanced = expanded @ matrix.T
-    lex = bm25(docs, queries, cfg["bm25_k1"], cfg["bm25_b"])
+        self.embedder = embedder
+        self.concepts = concepts
+        self.matrix = embedder.encode_documents(self.docs)
+        self.concept_matrix = embedder.encode_documents([c[0] + ". " + c[2] for c in concepts])
 
-    def order(scores):
-        return np.argsort(-scores, kind="stable")
+    def search(self, profiles, cfg):
+        keys = sorted(profiles)
+        queries = [profiles[q]["query"] for q in keys]
+        plain = self.embedder.encode_queries(queries)
+        std = plain @ self.matrix.T
+        nearest = plain @ self.concept_matrix.T
+        choices = [
+            concepts_for(s, self.concepts, cfg["qe_max_concepts"], row)
+            for s, row in zip(queries, nearest, strict=True)
+        ]
+        expansions = {q: [self.concepts[j][2] for j in c] for q, c in zip(keys, choices, strict=True)}
+        expanded = plain.copy()
+        changed = [i for i, q in enumerate(keys) if expansions[q]]
+        if changed:
+            expanded[changed] = self.embedder.encode_queries(
+                [queries[i] + ". " + ". ".join(expansions[keys[i]]) for i in changed]
+            )
+        enhanced = expanded @ self.matrix.T
+        lex = bm25(self.docs, queries, cfg["bm25_k1"], cfg["bm25_b"])
 
-    popularity = order(np.array([int(pois[p]["views_month"]) for p in ids]))
-    runs = {}
-    for i, q in enumerate(keys):
-        sem, literal = order(std[i]), order(lex[i])
-        fusion = 1 / (cfg["rrf_k"] + 1 + np.argsort(sem)) + 1 / (cfg["rrf_k"] + 1 + np.argsort(literal))
-        variants = {
-            "E0": popularity,
-            "E2": sem,
-            "E2_QE": order(enhanced[i]),
-            "E2_MMR": mmr(sem, std[i], matrix, cats, cfg),
-            "BM25": literal,
-            "RRF": order(fusion),
-        }
-        runs[q] = {k: [ids[j] for j in v[: cfg["top_k"]]] for k, v in variants.items()}
-    return runs, expansions
+        def order(scores):
+            return np.argsort(-scores, kind="stable")
+
+        runs = {}
+        for i, q in enumerate(keys):
+            sem, literal = order(std[i]), order(lex[i])
+            fusion = 1 / (cfg["rrf_k"] + 1 + np.argsort(sem)) + 1 / (cfg["rrf_k"] + 1 + np.argsort(literal))
+            variants = {
+                "E0": self.popularity,
+                "E2": sem,
+                "E2_QE": order(enhanced[i]),
+                "E2_MMR": mmr(sem, std[i], self.matrix, self.cats, cfg),
+                "BM25": literal,
+                "RRF": order(fusion),
+            }
+            runs[q] = {k: [self.ids[j] for j in v[: cfg["top_k"]]] for k, v in variants.items()}
+        return runs, expansions
 
 
-def build_rankings(output, model_path=None):
-    """The release ships the actual E5 rankings. Re-encoding is optional."""
+def compute(pois, profiles, cfg, concepts, taxonomy, embedder):
+    return SearchIndex(pois, taxonomy, concepts, embedder).search(profiles, cfg)
+
+
+def load_model(cfg, model_path=None):
     from huggingface_hub import snapshot_download
     import torch
 
-    cfg = read_json(BASE / "protocol.json")
     torch.set_num_threads(min(4, torch.get_num_threads()))
     if model_path:
         # A local copy must contain the same model/tokenizer bytes as the published run.
@@ -190,7 +210,12 @@ def build_rankings(output, model_path=None):
     for file, digest in read_json(BASE / "model_files.json").items():
         if sha(folder / file) != digest:
             raise ValueError(f"Unexpected model file: {file}")
-    model = SentenceTransformerEmbedder(str(folder), cfg["revision"], local_files_only=True)
+    return SentenceTransformerEmbedder(str(folder), cfg["revision"], local_files_only=True)
+
+
+def build_rankings(output, model_path=None):
+    cfg = read_json(BASE / "protocol.json")
+    model = load_model(cfg, model_path)
     places, profiles = data()
     profiles.update({r["profile_id"]: r for r in read_rows(BASE / "data/study_tasks.csv")})
     results, extra = compute(

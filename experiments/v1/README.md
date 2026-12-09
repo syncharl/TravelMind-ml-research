@@ -30,13 +30,7 @@
 
 [manifest.json](manifest.json) фиксирует 143 исходных Git-файла с SHA256, commit и два архива. `source` содержит полный исходный код, snapshot, embeddings, backup-файлы и отчёты в состоянии Git. `frozen` содержит snapshot и использованные freeze/config/marker с байтами, соответствующими историческим контрольным суммам. Исходные ingestion-кеши и веса Hugging Face в Git отсутствуют и в эти архивы не входят.
 
-```powershell
-uv run python scripts/archive_experiment.py package --revision a080e71df085808171b80dbdd35256b35fc53ab1
-uv run python scripts/archive_experiment.py verify
-uv run python scripts/archive_experiment.py restore --destination artifacts/v1/frozen
-```
-
-Папка назначения должна быть пустой. Для исходного кода используйте `--kind source` и другой пустой путь. Команды ничего не измеряют и не открывают test. Архивы подготовлены локально в `artifacts/v1/`; новый GitHub Release ещё не опубликован. Рекомендуемые вложения Release: оба `travelmind-v1-*.tar.gz`, `SHA256SUMS` и `manifest.json`; исходный commit должен оставаться доступен.
+Архивы подготовлены в `artifacts/v1/`. Контрольные суммы связывают оба набора с историческим commit.
 
 ### Переводы строк
 

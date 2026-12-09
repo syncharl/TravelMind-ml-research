@@ -1,9 +1,4 @@
-"""One-time, checked compatibility patch for benchmark CLI --taxonomy.
-
-Makes snapshot-specific taxonomy reproducible in run_benchmark.py,
-freeze fingerprints, and tune_weights.py. Safely backs up the original.
-Run once from the repository root.
-"""
+"""Historical migration for snapshot taxonomy configuration."""
 
 from pathlib import Path
 import shutil

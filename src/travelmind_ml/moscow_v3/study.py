@@ -7,7 +7,7 @@ import random
 
 import numpy as np
 
-from .ranking import BASE, data, dump, read_json, read_rows, sha, write_rows
+from .ranking import BASE, data, dump, read_json, read_rows, release_fingerprint, write_rows
 
 SEQUENCES = (
     ("a", "manual", "b", "assisted"),
@@ -51,7 +51,7 @@ def prepare(work):
             for p in ranks[key]["E2"]:
                 obj = pois[p]
                 cards += f"<li><b>{html.escape(obj['name'])}</b> — {html.escape(obj['article_intro'][:320])} <a rel='noreferrer' target='_blank' href='{html.escape(obj['article_url'], quote=True)}'>Карточка</a></li>"
-        payload = {**row, "release": sha(BASE / "manifest.json"), "limit": cfg["study_seconds"]}
+        payload = {**row, "release": release_fingerprint(), "limit": cfg["study_seconds"]}
         pa = json.dumps(payload, ensure_ascii=True).replace("<", "\\u003c")
         doc = (
             template.replace("__META__", pa)
@@ -69,7 +69,7 @@ def summarize(work):
     root = work / "userstudy"
     cfg = read_json(BASE / "protocol.json")
     schedule = {(r["participant"], r["period"]): r for r in allocation(cfg)}
-    fp = sha(BASE / "manifest.json")
+    fp = release_fingerprint()
     seen = {}
     for path in sorted((root / "events").glob("*.json")):
         row = read_json(path)
@@ -77,7 +77,7 @@ def summarize(work):
         if (
             key in seen
             or key not in schedule
-            or row["release"] != fp
+            or release_fingerprint(row["release"]) != fp
             or any(schedule[key][f] != row[f] for f in ("arm", "brief"))
         ):
             raise ValueError(f"Unexpected or duplicate session: {path.name}")

@@ -22,13 +22,7 @@ v1 уже использован для анализа ошибок. Его test
 
 Полное правило — в [evaluation-methodology.md](../../docs/research/evaluation-methodology.md): выбрать на dev простейшую из E0–E3, отстающую от лучшей менее чем на 0,03 NDCG@10. E3 должна опережать каждую E0/E1/E2 минимум на 0,03. Равные значения предпочитают более простую модель. 0,03 — практический порог, CI публикуется отдельно.
 
-После настоящего сбора/валидации данных команды имеют следующий вид. Файл `exp_<id>.json` заменяется **фактическим** финальным dev-отчётом с совпадающими fingerprints; пока он отсутствует, freeze/test не запускать.
-
-```powershell
-.venv\Scripts\python.exe scripts/run_snapshot_benchmark.py --dataset data/benchmarks/v2 --split dev
-.venv\Scripts\python.exe scripts/run_snapshot_benchmark.py --dataset data/benchmarks/v2 --freeze --dev-report reports/experiments/v2/exp_<id>.json
-.venv\Scripts\python.exe scripts/run_snapshot_benchmark.py --dataset data/benchmarks/v2 --split test
-```
+Фиксация dev связана с итоговым отчётом и контрольными суммами входных данных. Для независимого test требуются завершённая разметка и согласованный отчёт dev.
 
 До freeze отдельно архивируется SHA256 `protocol.json`, git commit, список конфигураций, назначения оценщиков и версия инструментария; служебный freeze сам по себе не доказывает соблюдение человеческой процедуры. Выбранная модель, policy и dev evidence входят в freeze. Test один раз выдаёт confirmed/rejected; другой победитель по test не назначается. При сбое после доступа к test сохраняются причина и промежуточные артефакты, повторный независимый запуск на тех же профилях не объявляется.
 

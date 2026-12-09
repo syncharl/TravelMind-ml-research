@@ -1,4 +1,4 @@
-"""Run the Moscow v3 experiment from the repository root."""
+"""Moscow POI retrieval experiment and paired user study."""
 
 import argparse
 import gzip

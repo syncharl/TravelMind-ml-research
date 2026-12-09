@@ -12,22 +12,7 @@
 
 ## v1: допустимый post-hoc анализ
 
-```powershell
-.venv\Scripts\python.exe scripts/analyze_v1.py
-```
-
-Скрипт читает `reports/experiments/v1`, snapshot и архивные проверки; записывает только `experiments/v1/analysis.{json,md,csv}`. Он не вызывает модель, не пересчитывает ранжирование и не открывает test повторно. Источники, SHA256, bootstrap seed и версия NumPy сохраняются в JSON. Проверяется соответствие summary средним per_query и наличие всех профилей для каждого варианта.
-
-В свежем clone snapshot может отсутствовать, поскольку `data/benchmarks` исключён из Git рабочей ветки. Сначала создайте или получите проверенные архивы v1; исходный commit должен быть доступен локальному Git. Восстанавливается отдельная пустая папка, а не содержимое поверх текущих данных:
-
-```powershell
-.venv\Scripts\python.exe scripts/archive_experiment.py package --revision a080e71df085808171b80dbdd35256b35fc53ab1
-.venv\Scripts\python.exe scripts/archive_experiment.py verify
-.venv\Scripts\python.exe scripts/archive_experiment.py restore --kind source --destination artifacts/v1/source
-.venv\Scripts\python.exe scripts/analyze_v1.py --source-root artifacts/v1/source
-```
-
-Если архивы уже скачаны и проверены по [manifest v1](../../experiments/v1/manifest.json), шаг package пропускается. Повторный restore в непустую папку намеренно запрещён: для повторного анализа используйте уже восстановленный `--source-root`. Нужен именно полный `source` архив: `frozen` содержит байты для проверки исторического freeze и не заменяет полный набор отчётов анализа.
+Исторический анализ основан на полном архиве `source`, отчётах `reports/experiments/v1` и снимке разметки. Проверены соответствие сводных метрик средним по профилям и полнота состава каждого варианта. Источники, SHA256, seed и версия NumPy записаны в [результате анализа](../../experiments/v1/analysis.json). Контроль архивных данных задаёт [манифест v1](../../experiments/v1/manifest.json).
 
 Контроль исходных и новых весов E3 использует `baseline_control`/`candidate_control` на одинаковой финальной разметке. Ранний dev `exp_aae40284efc7` имеет другую версию оценок; сравнивать его с финальным кандидатом как чистую ablation некорректно.
 
