@@ -1,7 +1,4 @@
-"""Create a standalone, offline conflict-adjudication page.
-
-Run from the TravelMind repository root.
-"""
+"""Offline adjudication of conflicting relevance judgements."""
 
 import argparse
 import csv

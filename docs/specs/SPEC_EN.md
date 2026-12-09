@@ -720,13 +720,7 @@ overall PASS/FAIL status
 
 ## 23. Offline mode
 
-Following the initial network ingestion, the following command must execute successfully:
-
-```bash
-python scripts/build_pois.py \
-  --config configs/pois_moscow.yaml \
-  --offline
-```
+The pipeline supports an offline build from the local cache with `configs/pois_moscow.yaml` after the initial ingestion.
 
 HTTP requests are prohibited in offline mode.
 
@@ -1500,25 +1494,7 @@ API response
 
 ## 51. Reproducibility
 
-The following command must complete successfully:
-
-```bash
-pytest -q
-```
-
-The repository must document the complete sequence:
-
-```bash
-python scripts/build_pois.py ...
-
-python scripts/prepare_embeddings.py ...
-
-python scripts/experiment.py ...
-
-uvicorn travelmind_ml.service:app ...
-```
-
-An engineer unfamiliar with the repository must be able to execute these commands without modifying the application source code.
+Reproducibility covers catalogue ingestion, embeddings, model evaluation and API startup on frozen inputs. Acceptance requires a passing test suite and repeatability without source changes.
 
 ---
 

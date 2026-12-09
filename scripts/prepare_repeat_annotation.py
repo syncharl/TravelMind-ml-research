@@ -1,10 +1,4 @@
-"""Generate a blind, offline form for additional independent POI judgements.
-
-Place in scripts/ and run from the TravelMind repository root:
-uv run python scripts/prepare_repeat_annotation.py --dataset data/benchmarks/v1
-
-No labels or original annotator IDs are embedded in the HTML.
-"""
+"""Blind offline forms for independent repeat judgements without previous labels or assessor IDs."""
 
 from __future__ import annotations
 

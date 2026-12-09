@@ -1,8 +1,4 @@
-"""Build a blind supplementary annotation form for the missing dev top-K pairs.
-
-Run from the project root after `run_benchmark.py --split dev` reports
-`Unjudged top-K`. The form uses the project's existing HTML template.
-"""
+"""Blind supplementary annotation form for unjudged dev top-K pairs."""
 
 import hashlib
 import json

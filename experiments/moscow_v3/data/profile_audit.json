@@ -1,0 +1,56 @@
+{
+  "profiles": {
+    "dev": 60,
+    "test": 60,
+    "pilot": 12
+  },
+  "scenario_families": {
+    "pilot": 12,
+    "dev": 54,
+    "test": 55
+  },
+  "strata": {
+    "dev": {
+      "science": 5,
+      "mixed": 5,
+      "books": 5,
+      "family": 5,
+      "stage": 5,
+      "history": 5,
+      "food": 5,
+      "nature": 5,
+      "art": 5,
+      "active": 5,
+      "architecture": 5,
+      "views": 5
+    },
+    "test": {
+      "stage": 5,
+      "art": 5,
+      "family": 5,
+      "science": 5,
+      "mixed": 5,
+      "books": 5,
+      "active": 5,
+      "architecture": 5,
+      "food": 5,
+      "views": 5,
+      "nature": 5,
+      "history": 5
+    }
+  },
+  "words": {
+    "min": 5,
+    "median": 17.0,
+    "max": 55,
+    "up_to_10": 18,
+    "at_least_35": 18
+  },
+  "group_overlap_dev_test": 0,
+  "v1_exact_query_overlap": 0,
+  "context_annotated": {
+    "party": 48,
+    "available_minutes": 12,
+    "stated_budget_rub": 5
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e34"><title>TravelMind — Места Москвы</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/static/type.css"><link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="wrap bar">
+    <a class="brand" href="#search" aria-label="TravelMind, подбор мест"><span class="compass" aria-hidden="true">✦</span>TravelMind</a>
+    <nav aria-label="Разделы"><a href="#search" id="browse" aria-current="page">Подбор мест</a><a href="#saved" id="saved-tab">Мой список <span id="saved-count">0</span></a></nav>
+  </div></header>
+  <main class="wrap">
+    <div id="finder">
+      <section class="hero" aria-labelledby="heading"><div class="intro">
+        <p class="location"><span class="pin" aria-hidden="true"></span>Москва</p>
+        <h1 id="heading">Куда сходить <br>в Москве?</h1>
+        <p>Места для прогулок, встреч и открытий по вашим интересам.</p>
+      </div><figure><img src="/static/moscow.jpg" width="1280" height="900" alt="Вид с Патриаршего моста на Москву-реку и Кремль"><figcaption>Вид с Патриаршего моста</figcaption></figure></section>
+      <form class="search-panel" id="form">
+        <label for="query">Что вам интересно?</label>
+        <textarea id="query" rows="2" maxlength="1200" required placeholder="Хочу погулять у воды, а потом заглянуть в небольшой музей"></textarea>
+        <div class="examples" id="examples" aria-label="Примеры запросов"></div>
+        <div class="controls"><div><label for="method">Метод подбора</label><select id="method" disabled></select></div>
+        <button type="submit" class="primary" id="submit" disabled>Найти места <span aria-hidden="true">→</span></button></div>
+      </form>
+      <section class="output" aria-labelledby="results-title"><div class="result-heading"><h2 id="results-title">Подборка мест</h2><span id="count"></span></div>
+        <p id="status" role="status" aria-live="polite">Загрузка каталога…</p>
+        <p hidden id="terms"></p><ol class="cards" id="results"></ol>
+      </section>
+    </div>
+    <section id="saved" class="output saved" aria-labelledby="saved-title" hidden><h1 id="saved-title">Мой список</h1><p id="saved-note"></p><ol class="cards" id="saved-items"></ol><a class="return" href="#search">К подбору мест →</a></section>
+  </main>
+  <footer class="wrap"><span>TravelMind · Москва</span><span>Тексты — русская Википедия. Фото — <a href="https://commons.wikimedia.org/wiki/File:Evening_view_of_the_Moscow_Kremlin_01.JPG" target="_blank" rel="noopener noreferrer">Andrey Korzun</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span></footer>
+</body></html>

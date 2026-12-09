@@ -1,15 +1,4 @@
-"""Versioned POI dataset updates for TravelMind.
-
-Commands:
-  baseline: preserve an existing consistent dataset + embeddings + benchmark inputs.
-  diff:     compare a proposed CSV with a preserved dataset.
-  upgrade:  create a new independent dataset version, reusing safe embeddings
-            while conservatively invalidating labels for all changed POIs.
-  audit:    discover unjudged top-10 pairs and optionally make an offline form.
-
-Run every command from the repository root, via `uv run python scripts/dataset_update.py ...`.
-Existing dataset versions are never overwritten by baseline or upgrade.
-"""
+"""Versioned POI datasets, embedding reuse, benchmark coverage and supplementary annotation."""
 
 from __future__ import annotations
 

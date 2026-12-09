@@ -1,0 +1,65 @@
+{
+  "period": "2026-11",
+  "source_entities": 1270,
+  "guide_listings": 735,
+  "cap_per_category": 65,
+  "faith_and_walk_cap": 32,
+  "benchmark_coverage": {
+    "article_url": 453,
+    "guide_url": 158,
+    "article_intro": 453,
+    "address": 146,
+    "website": 273,
+    "hours_as_listed": 24,
+    "price_as_listed": 24,
+    "views_source": 453
+  },
+  "exclusions": {
+    "no_name_coordinate_or_tourist_type": 320,
+    "historical_closed_or_demolished": 102,
+    "outside_moscow_envelope": 4,
+    "editorial_exclusion": 19,
+    "burial": 4
+  },
+  "cohorts": {
+    "benchmark": 453,
+    "supplement": 143,
+    "reserve": 220,
+    "duplicate": 5
+  },
+  "benchmark_categories": {
+    "active": 18,
+    "architecture": 65,
+    "art": 22,
+    "books": 30,
+    "culture": 8,
+    "faith": 32,
+    "family": 5,
+    "food": 4,
+    "market": 8,
+    "museum": 65,
+    "music": 17,
+    "nature": 65,
+    "science": 17,
+    "stage": 65,
+    "walk": 32
+  },
+  "guide_review_rows": 459,
+  "wd_discovery": {
+    "stage": 276,
+    "museum": 170,
+    "art": 39,
+    "food": 21,
+    "culture": 21,
+    "music": 28,
+    "nature": 152,
+    "walk": 90,
+    "active": 26,
+    "architecture": 58,
+    "science": 1,
+    "books": 28,
+    "family": 6,
+    "market": 6,
+    "faith": 24
+  }
+}

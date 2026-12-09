@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic dev profiles; no relevance labels",
+  "profiles": 60,
+  "expansions_nonempty": 43,
+  "category_share_e2": 0.44166666666666665,
+  "category_share_mmr": 0.8816666666666666,
+  "diversity_delta": 0.4399999999999999,
+  "grade_dependent_endpoints": "pending",
+  "annotation": {
+    "pilot": {
+      "unique_pairs": 468,
+      "double_assigned": 98
+    },
+    "dev": {
+      "unique_pairs": 2429,
+      "double_assigned": 513
+    },
+    "test": {
+      "unique_pairs": 2362,
+      "double_assigned": 496
+    }
+  }
+}

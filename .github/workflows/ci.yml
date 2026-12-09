@@ -30,5 +30,29 @@ jobs:
       - run: uv run ruff format --check src scripts tests
       - run: uv run pytest -q
       - run: uv build
-      - run: docker build -t travelmind:ci .
+      - run: docker build -t travelmind:local .
         if: runner.os == 'Linux'
+
+      - name: Moscow UI in Docker Compose
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          trap 'docker compose logs; docker compose down' EXIT
+          docker compose up --no-build --wait --wait-timeout 90
+          python - <<'PYTHON'
+          import json, urllib.request as web
+          base = 'http://127.0.0.1:8000'
+          assert b'TravelMind' in web.urlopen(base).read()
+          catalog = json.load(web.urlopen(base + '/api/catalog'))
+          cases = [
+              (catalog['examples'][0]['query'], 'E2', 'snapshot', 10),
+              ('московский планетарий и космонавтика', 'BM25', 'live', 10),
+              ('зхйфыъгг', 'BM25', 'live', 0),
+          ]
+          for query, method, origin, count in cases:
+              data = json.dumps({'query': query, 'method': method}).encode()
+              req = web.Request(base + '/api/search', data=data, headers={'Content-Type': 'application/json'})
+              result = json.load(web.urlopen(req))
+              observed = result['method'], result['origin'], len(result['items'])
+              assert observed == (method, origin, count), (query, observed)
+          PYTHON

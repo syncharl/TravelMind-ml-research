@@ -8,7 +8,7 @@
 |---|---|---|
 | P0: форматирование и CI | Исправлены Ruff F401/format; CI запускается для всех push, PR и вручную, тестирует Ubuntu/Windows | [workflow](../.github/workflows/ci.yml), 102 локальных теста, Ruff и сборка пакета |
 | P0: сохранение v1 | Созданы source-архив и frozen payload с точными историческими SHA256; проверено восстановление | [манифест](../experiments/v1/manifest.json), `artifacts/v1/`, [архиватор](../scripts/archive_experiment.py) |
-| P1: README и навигация | Исправлены URL репозитория, запуск PowerShell, статусы и ссылки; выделен getting-started | [README](../README.md), [запуск](../docs/getting-started.md) |
+| Навигация | Ссылки на результаты и описание версии собраны в главном документе | [README](../README.md) |
 | P1: структура | Snapshot/embeddings исключены из новых Git-изменений; backups перенесены после проверки хешей; data/DATA_SOURCES стал ссылкой на единый документ | [.gitignore](../.gitignore), `artifacts/v1/workspace-backups/`, [источники](../DATA_SOURCES.md) |
 | P1: научное описание | Описаны результаты и ограничения v1, гипотеза, литература, разметка и методика | [v1](../experiments/v1/README.md), [research](../docs/research/hypothesis.md) |
 | P2: анализ E2/E3 | Выполнен post-hoc анализ сохранённых per_query, bootstrap, состава профилей, разметки и provenance | [анализ](../experiments/v1/analysis.md), [JSON](../experiments/v1/analysis.json) |
@@ -39,20 +39,9 @@ Fingerprint использует относительные POSIX-пути и п
 
 Python 3.12.15, установленная `.venv`, offline. Финальный полный прогон: **102 passed**, четыре предупреждения зависимостей (Starlette/AnyIO/Pandas). Ruff lint и format прошли. Wheel и sdist собраны через установленный uv offline. Это локальные результаты; удалённый Actions после публикации ветки ещё не запускался.
 
-```powershell
-$env:PYTHONUTF8 = '1'
-$env:HF_HUB_OFFLINE = '1'
-$env:TRANSFORMERS_OFFLINE = '1'
-& .venv/Scripts/ruff.exe check src scripts tests
-& .venv/Scripts/ruff.exe format --check src scripts tests
-& .venv/Scripts/python.exe -m pytest -q --basetemp .pytest_tmp
-uv build --offline
-& .venv/Scripts/python.exe scripts/archive_experiment.py verify
-```
-
 Восстановленный frozen snapshot прошёл все SHA256 freeze и `load_artifact`: 5689 POI, матрица 5689×384, корректные ID/нормы/embedding hashes. Исходные пять JSON-отчётов, freeze, test-access marker и tuned config побайтово совпадают с исследовательским commit. Использованный test не запускался. Анализ исходного checkout и восстановленного source-архива даёт одинаковые JSON/Markdown/CSV.
 
-Проверка с настоящей кешированной E5 также прошла: health, пять рекомендаций, запись и повтор события, выполнимый однодневный маршрут. Выполнено через FastAPI TestClient с отдельной SQLite-базой в `artifacts/`; это in-process интеграционная проверка, не сетевой нагрузочный тест. [Результат](audit_api_smoke.json), [повторяемая команда](../scripts/smoke_api.py); переменные окружения для restored snapshot приведены в [инструкции запуска](../docs/getting-started.md).
+Проверка с настоящей кешированной E5 также прошла: health, пять рекомендаций, запись и повтор события, выполнимый однодневный маршрут. Выполнено через FastAPI TestClient с отдельной SQLite-базой в `artifacts/`; это in-process интеграционная проверка, не сетевой нагрузочный тест. [Результат](audit_api_smoke.json).
 
 Docker build локально не проверен: установлен Docker CLI 27.3.1, но движок Docker Desktop не запущен. CI содержит сборку контейнера на Linux. Новые измерения latency и повторное измерение ML-качества не выполнялись.
 
