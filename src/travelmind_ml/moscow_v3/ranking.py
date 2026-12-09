@@ -44,9 +44,8 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def release_fingerprint(digest=None):
-    if digest is None:
-        digest = sha(BASE / "manifest.json")
+def release_fingerprint():
+    digest = sha(BASE / "manifest.json")
     return read_json(BASE / "compatible_releases.json").get(digest, digest)
 
 

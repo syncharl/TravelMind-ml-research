@@ -63,3 +63,20 @@ def test_blank_pilot_and_censored_medians(tmp_path):
     report = study.summarize(tmp_path)
     assert report["time_reduction"] is None
     assert report["status"] == "median_unidentified_due_to_censoring"
+
+
+def test_study_checks_event_release(tmp_path):
+    study.prepare(tmp_path)
+    cfg = rk.read_json(rk.BASE / "protocol.json")
+    event = study.allocation(cfg)[0] | {
+        "status": "accepted",
+        "elapsed_seconds": 50,
+        "places": ["A", "B", "C"],
+    }
+    path = tmp_path / "userstudy/events/event.json"
+    for release in (None, "another-release"):
+        rk.dump(path, event | {"release": release})
+        with pytest.raises(ValueError, match="Unexpected or duplicate session"):
+            study.summarize(tmp_path)
+    rk.dump(path, event | {"release": rk.release_fingerprint()})
+    assert study.summarize(tmp_path)["registered_sessions"] == 1
